@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Egypt Country Representative team to Rotaract Africa MDIO, District 2451. Connecting Egyptian Rotaract clubs with clubs across Africa.">
+<meta property="og:title" content="CR Africa Egypt">
+<meta property="og:description" content="Egypt's Country Representative team to Rotaract Africa MDIO, District 2451.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crafricaegypt.org/">
+<meta property="og:image" content="https://crafricaegypt.org/img/share.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<title>CR Africa Egypt</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#13302b">
+<script>
+/* The page is dark by design. Declare that in <head> so phone browsers with a
+   "dark mode for websites" setting leave our colours alone instead of re-colouring them. */
+(function(){var h=document.head;if(!h)return;
+ [['color-scheme','dark'],['supported-color-schemes','dark'],['theme-color','#13302b']].forEach(function(p){
+  var m=document.createElement('meta');m.name=p[0];m.content=p[1];h.insertBefore(m,h.firstChild);});
+ document.documentElement.style.colorScheme='dark';document.documentElement.style.background='#13302b';})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap">
+<style>
+/* Layout: a web-native brand site. Split hero with the team in a gradient arch,
+   stat cards, bento cards for initiatives, a vertical story rail, avatar
+   grids for leadership. Brand: deep green ground, teal→gold gradient, Poppins + Playfair. */
+:root{
+  --ink:#13302b;
+  --ink-2:#183a34;
+  --ink-3:#21483f;
+  --line:rgba(255,255,255,.09);
+  --teal:#01afae;
+  --sage:#7fb08c;
+  --gold:#e3b26b;
+  --white:#ffffff;
+  --mist:#c4d9d2;
+  --mute:#8eaea5;
+  --grad:linear-gradient(120deg,#0bb0aa 0%,#5fb197 45%,#9db382 70%,#e3b26b 100%);
+  --grad-panel:linear-gradient(rgba(19,48,43,.3),rgba(19,48,43,.3)),linear-gradient(120deg,#0bb0aa 0%,#5fb197 45%,#9db382 70%,#e3b26b 100%);
+  --grad-v:linear-gradient(180deg,#0bb0aa 0%,#7fb08c 58%,#e3b26b 100%);
+  --f-sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-script:"Playfair Display",Georgia,"Times New Roman",serif;
+  --r-lg:28px;--r-md:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:#13302b;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--ink);color:var(--white);font-family:var(--f-sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.gt{color:var(--gold);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.gt{background:none;-webkit-text-fill-color:currentColor}}
+@media (forced-colors:active){.gt{background:none;-webkit-text-fill-color:currentColor}}
+.scr{font-family:var(--f-script);font-style:italic;font-weight:400;letter-spacing:0}
+.tex{position:relative;isolation:isolate}
+.tex::before{content:"";position:absolute;inset:0;background:url(img/pattern.webp) 0 0/420px repeat;opacity:.08;z-index:-1;pointer-events:none;border-radius:inherit}
+
+/* section scaffolding */
+.sec{padding-block:clamp(72px,10vw,128px)}
+.sec + .sec{padding-top:0}
+.head{display:grid;justify-items:start;gap:18px;margin-bottom:clamp(32px,5vw,52px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+.h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.h2 .scr{font-size:1.08em}
+.head p{color:var(--mist);max-width:56ch;font-size:1.02rem}
+.head .eyebrow{margin-bottom:0}
+.head > div:not(.seg){display:grid;gap:14px}
+
+/* ---------- liquid glass button (attached style.css) ---------- */
+.fx-layer{display:inline-flex;filter:contrast(1.35)}
+.box{--w:100px;--h:100px;--r:9999px;--tr:25%;position:relative;z-index:5;width:var(--w);height:var(--h);display:flex;justify-content:center;align-items:center;border-radius:var(--r);border:1px double rgba(51,51,51,.08);
+  box-shadow:inset 2px -2px 1px -1px rgba(255,255,255,.9),inset -2px 2px 1px -1px rgba(255,255,255,.9),inset 6px -6px 1px -6px rgba(255,255,255,.55),inset -6px 6px 1px -6px rgba(255,255,255,.55),inset 0 0 2px rgba(0,0,0,.8),0 4px 8px rgba(0,0,0,.2);
+  background:rgba(255,255,255,.05);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);cursor:pointer;user-select:none;text-decoration:none;color:#fff}
+.box::before{content:"";position:absolute;z-index:1;top:35%;left:50%;transform:translateX(-50%);width:calc(var(--w) - 16px);height:calc(var(--h) - 16px);border-radius:var(--r);border:1px solid rgba(0,0,0,.9);filter:blur(8px);pointer-events:none}
+.box::after{z-index:6;content:"";position:absolute;inset:0;border-radius:var(--r);filter:blur(7px);pointer-events:none;background:linear-gradient(45deg,rgba(255,255,255,.8) 0%,transparent var(--tr),transparent calc(100% - var(--tr)),rgba(255,255,255,.8) 100%)}
+.box .circle-overlay{position:absolute;width:calc(var(--w) - 9px);height:calc(var(--h) - 9px);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);filter:blur(1px);pointer-events:none}
+.start-btn{padding:0 .55rem 0 1.4rem;gap:1rem;justify-content:space-between;transition:.25s}
+.start-btn .text{position:relative;z-index:7;font-weight:600;font-size:var(--fs,1.05rem);white-space:nowrap;filter:drop-shadow(0 25px 3px rgba(0,0,0,.15))}
+.start-btn .btn-icon{position:relative;z-index:7;flex:none;width:calc(var(--h) - 18px);height:calc(var(--h) - 18px);display:flex;justify-content:center;align-items:center;background:var(--grad);border-radius:50%;box-shadow:0 0 6px rgba(0,0,0,.3);transition:.25s}
+.start-btn .btn-icon svg{width:38%;fill:var(--ink)}
+.start-btn:hover{background:rgba(255,255,255,0);transform:translateY(-3px)}
+.start-btn:hover .btn-icon{transform:scale(1.1)}
+.start-btn:active{transform:scale(.94)}
+.start-btn:active .btn-icon{transform:scale(.94)}
+.box.on-grad .btn-icon{background:var(--ink)}
+.box.on-grad .btn-icon svg{fill:#f5f5f5}
+.textlink{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--mist);text-decoration:none;font-size:.95rem}
+.textlink:hover{color:#fff}
+.textlink svg{width:14px;height:14px;transition:transform .2s}
+.textlink:hover svg{transform:translateX(3px)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(19,48,43,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .logo{height:46px;width:auto;display:block}
+footer .brand .logo{height:46px}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;font-size:.88rem;font-weight:500;color:var(--mist);padding:8px 14px;border-radius:999px}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.links a{white-space:nowrap}
+@media (max-width:1180px){.links{display:none}}
+@media (max-width:420px){.brand .logo{height:32px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-20%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(1,175,174,.22),transparent);pointer-events:none}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(48px,7vw,96px) clamp(40px,6vw,72px)}
+.hero-copy{display:grid;gap:26px;min-width:0}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.82rem;font-weight:500;color:var(--mist)}
+.badge b{background:var(--grad);color:var(--ink);font-weight:700;border-radius:999px;padding:2px 10px;font-size:.74rem}
+.lockup{display:inline-grid;justify-self:start;font-size:clamp(3rem,8.6vw,7.2rem);line-height:1}
+.lockup .main{grid-row:2;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:.84}
+.lockup .scr{font-size:.46em;line-height:1}
+.lockup .s1{grid-row:1;justify-self:start;margin-left:.16em;margin-bottom:.04em;color:var(--teal)}
+.lockup .s2{grid-row:3;justify-self:end;margin-right:.1em;margin-top:.04em;color:var(--gold)}
+.hero-copy .lede{color:var(--mist);font-size:clamp(1rem,1.5vw,1.12rem);max-width:48ch}
+.hero-copy .lede b{color:#fff;font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.arch{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:5/6;border-radius:999px 999px var(--r-lg) var(--r-lg);background:var(--grad-v);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.arch::before{content:"";position:absolute;inset:0;background:url(img/pattern.webp) 0 0/320px repeat;opacity:.12;pointer-events:none}
+.arch{isolation:isolate}
+.arch .trio{position:absolute;inset:0}
+.arch .trio img{position:absolute;bottom:0;height:auto;max-width:none;filter:drop-shadow(0 12px 18px rgba(19,48,43,.35))}
+.arch .trio img:nth-child(1){width:66%;left:-3%;z-index:1}
+.arch .trio img:nth-child(2){width:72%;left:33%;z-index:2}
+.arch .tag{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(19,48,43,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.82rem}
+.arch .tag b{font-weight:600}
+.arch .tag span{color:var(--mute)}
+@media (max-width:720px){.hero-in{grid-template-columns:1fr}.arch{justify-self:stretch;width:100%;aspect-ratio:1/1}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:clamp(40px,6vw,64px)}
+.stat{display:grid;gap:4px;padding:22px;border-radius:var(--r-md);background:var(--ink-2);align-content:start}
+.stat b{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;justify-self:start}
+.stat span{font-size:.85rem;color:var(--mist);line-height:1.45}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:start}
+.vision{font-size:clamp(1.45rem,2.9vw,2.2rem);font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:pretty}
+.vision .gt{font-weight:700}
+.about .note{margin-top:22px;color:var(--gold);font-family:var(--f-script);font-style:italic;font-size:1.3rem}
+.mission{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcard{padding:20px;border-radius:var(--r-md);background:var(--ink-2);border:1px solid var(--line);display:grid;gap:10px;align-content:start;transition:border-color .2s,transform .2s}
+.mcard:hover{border-color:rgba(1,175,174,.45);transform:translateY(-2px)}
+.mcard .ic{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center}
+.mcard .ic svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mcard h3{font-size:1.1rem}
+.mcard p{font-size:.86rem;color:var(--mist);line-height:1.5}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+@media (max-width:420px){.mission{grid-template-columns:1fr}}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.member{border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:transform .25s,border-color .25s;min-width:0}
+.member:hover{transform:translateY(-4px);border-color:rgba(227,178,107,.4)}
+.member .ph{position:relative;height:340px;background:var(--grad-v);overflow:hidden}
+.member .ph::before{content:"";position:absolute;inset:0;background:url(img/pattern.webp) 0 0/280px repeat;opacity:.12}
+.member .ph img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;max-width:none}
+.member .ph .role-chip{position:absolute;left:16px;top:16px;z-index:2;font-size:.74rem;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(19,48,43,.82);backdrop-filter:blur(8px)}
+.member .bd{padding:22px 22px 24px;display:grid;gap:14px;align-content:start}
+.member h3{font-size:1.4rem}
+.member .role{color:var(--teal);font-weight:600;font-size:.9rem;line-height:1.4;margin-top:4px}
+.member .bio{color:var(--mist);font-size:.92rem;line-height:1.6}
+.journey{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.journey li{display:grid;grid-template-columns:74px 1fr;gap:12px;font-size:.84rem;line-height:1.45;color:var(--mist)}
+.journey li b{font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.team{grid-template-columns:1fr}}
+
+/* ---------- initiatives (bento) ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line);padding:clamp(22px,3vw,32px);display:grid;gap:16px;align-content:start;min-width:0}
+.card.feature{grid-column:span 4;grid-row:span 2;background:var(--grad-panel);color:#fff;border:0}
+.card.feature::before{opacity:.1}
+.card.side{grid-column:span 2}
+.card.wide{grid-column:span 6;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px}
+.card .meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.74rem;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mist)}
+.card.feature .chip{background:rgba(255,255,255,.16);color:#fff}
+.card h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+.card h3 .scr{font-size:1.08em}
+.card p{color:var(--mist);font-size:.95rem}
+.card.feature p{color:#fff;font-weight:500}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(19,48,43,.28);border-radius:14px;padding:14px;font-size:.84rem;line-height:1.45;font-weight:500;color:#fff;display:grid;gap:6px;align-content:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:.78rem;display:grid;place-items:center}
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.flags span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:.82rem;font-weight:500}
+.flags span i{font-style:normal;font-weight:700;font-size:.7rem;color:var(--ink);background:var(--grad);border-radius:999px;padding:2px 7px}
+.winners{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.winners li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--ink)}
+.winners li b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;color:var(--ink);background:var(--grad)}
+.winners li span{font-size:.88rem;font-weight:500;line-height:1.35}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.agenda li{display:flex;gap:12px;align-items:center;font-size:.92rem;color:var(--mist)}
+.agenda li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--grad)}
+@media (max-width:1100px){.card.feature,.card.wide{grid-column:1/-1}.card.side{grid-column:span 3}.card.wide{grid-template-columns:1fr}}
+@media (max-width:760px){.card.side{grid-column:1/-1}.steps{grid-template-columns:1fr 1fr}}
+
+/* ---------- Egypt story rail ---------- */
+.story{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.story-intro{position:sticky;top:110px;display:grid;gap:16px}
+.story-intro p{color:var(--mist)}
+.yearnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.yearnav a{font-size:.8rem;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mist)}
+.yearnav a:hover{border-color:var(--teal);color:#fff}
+.rail{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:22px}
+.rail::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--teal),var(--gold))}
+.stop{position:relative;padding-left:44px;scroll-margin-top:100px}
+.stop::before{content:"";box-sizing:border-box;position:absolute;left:4px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--teal)}
+.stop.now::before{border-color:var(--gold);background:var(--gold)}
+.stop-card{border-radius:var(--r-md);background:var(--ink-2);border:1px solid var(--line);padding:clamp(18px,2.6vw,26px);display:grid;gap:14px}
+.stop-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.stop-top .yr{font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.stop-top h3{font-size:1.25rem}
+.stop-card > p{color:var(--mist);font-size:.94rem;max-width:62ch}
+.stop-card > p a{color:var(--teal);font-weight:600}
+.media{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.media img{border-radius:12px;border:1px solid var(--line);width:100%}
+.media p{color:var(--mist);font-size:.94rem}
+.media p b{color:#fff;font-weight:600}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mate{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--ink);min-width:0;border:1.5px solid transparent}
+.av{flex:none;width:52px;height:52px;border-radius:50%;padding:2px;background:var(--grad)}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;background:var(--grad-v);border:2px solid var(--ink)}
+.av.cut img{object-position:50% 0%}
+.mate b{display:block;font-weight:600;font-size:.9rem;line-height:1.25}
+.mate small{display:block;font-size:.76rem;color:var(--mute);line-height:1.3}
+.mate.lead{background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--grad) border-box}
+.mate.lead small{color:var(--gold);font-weight:600}
+@media (max-width:900px){.story{grid-template-columns:1fr}.story-intro{position:static}}
+@media (max-width:560px){.media{grid-template-columns:1fr}.media img{max-width:280px}}
+
+/* ---------- Rotaract Africa ---------- */
+.ra{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.mdio-card{border-radius:var(--r-lg);background:var(--grad-panel);color:#fff;padding:clamp(24px,3.4vw,36px);display:grid;gap:14px;position:sticky;top:110px}
+.mdio-card .big{font-weight:800;font-size:clamp(3.2rem,7vw,5rem);line-height:.9;letter-spacing:-.03em;color:#fff}
+.mdio-card .exp{display:flex;flex-wrap:wrap;gap:6px}
+.mdio-card .exp span{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+.mdio-card .exp span b{font-weight:800}
+.mdio-card p{font-weight:500;color:#fff}
+.miles{list-style:none;margin:0;padding:0;display:grid}
+.mile{display:grid;grid-template-columns:120px 1fr;gap:20px;padding-block:22px;border-bottom:1px solid var(--line)}
+.mile:first-child{padding-top:0}
+.mile:last-child{border-bottom:0}
+.mile .y{font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums;justify-self:start}
+.mile h3{font-size:1.08rem;margin-bottom:6px}
+.mile p{color:var(--mist);font-size:.92rem;line-height:1.6}
+@media (max-width:900px){.ra{grid-template-columns:1fr}.mdio-card{position:relative;top:auto}}
+@media (max-width:480px){.mile{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- leadership ---------- */
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--ink-2);border:1px solid var(--line);flex-wrap:nowrap}
+.seg button{white-space:nowrap}
+.seg button{font:600 .88rem var(--f-sans);color:var(--mist);background:none;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--grad);color:var(--ink)}
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 18px;align-items:flex-start}
+.person{width:172px}
+.person{display:grid;justify-items:center;text-align:center;gap:12px}
+.person .ring{width:132px;height:132px;border-radius:50%;padding:3px;background:var(--grad)}
+.person .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--ink)}
+.person b{font-weight:600;font-size:.98rem;line-height:1.25}
+.person small{display:block;color:var(--mute);font-size:.8rem;line-height:1.4;margin-top:3px;max-width:22ch;margin-inline:auto}
+@media (max-width:560px){.people{gap:24px 12px}.person{width:calc(50% - 6px)}.person .ring{width:104px;height:104px}
+ .seg{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}.seg button{border-radius:14px;padding:10px 8px;line-height:1.3}}
+
+/* ---------- RAS ---------- */
+.ras{border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr}
+.ras-main{padding:clamp(24px,4vw,44px);display:grid;gap:20px;align-content:start}
+.ras-main h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.ras-main p{color:var(--mist)}
+.ras-past{display:flex;flex-wrap:wrap;gap:8px}
+.ras-past span{font-size:.82rem;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mist)}
+.ras-past span b{color:#fff;font-weight:600}
+.ras-side{background:var(--grad-panel);color:#fff;padding:clamp(24px,4vw,44px);display:grid;gap:18px;align-content:center}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cd div{background:rgba(19,48,43,.28);border-radius:14px;padding:14px 10px;text-align:center}
+.cd b{display:block;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cd span{font-size:.76rem;font-weight:600}
+.ras-side .when{font-weight:700;font-size:1.1rem}
+.ras-side .status{justify-self:start;font-weight:600;font-size:.86rem;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px}
+.ras-side .status:empty{display:none}
+@media (max-width:860px){.ras{grid-template-columns:1fr}}
+
+/* ---------- did you know ---------- */
+.dyk{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fact{display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:var(--r-md);background:var(--ink-2);border:1px solid var(--line)}
+.fact .flag{flex:none;width:56px;height:38px;border-radius:6px;overflow:hidden;display:grid;grid-template-rows:repeat(3,1fr)}
+.flag i:nth-child(1){background:#ce1126}.flag i:nth-child(2){background:#fff;display:grid;place-items:center}.flag i:nth-child(3){background:#111}
+.flag i:nth-child(2)::after{content:"";width:6px;height:6px;border-radius:50%;background:#c09300}
+.fact b{display:block;font-weight:700;font-size:1.15rem}
+.fact span{color:var(--mist);font-size:.9rem}
+@media (max-width:760px){.dyk{grid-template-columns:1fr}}
+
+/* ---------- CTA + footer ---------- */
+.cta{border-radius:var(--r-lg);background:var(--grad-panel);color:#fff;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;overflow:hidden}
+.cta::before{opacity:.1}
+.cta h2{font-size:clamp(2.2rem,5.4vw,4rem);color:#fff;letter-spacing:-.025em}
+.cta h2 .scr{color:#fff}
+.cta p{font-weight:500;color:#fff;max-width:44ch;margin-top:12px}
+.cta-side{display:grid;gap:14px;justify-items:start}
+.handle{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;font-size:1rem;color:#fff}
+.handle svg{width:24px;height:24px;flex:none}
+.handle small{display:block;font-weight:500;font-size:.78rem;color:rgba(255,255,255,.8)}
+@media (max-width:860px){.cta{grid-template-columns:1fr}}
+footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-block:36px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+.foot p{color:var(--mute);font-size:.84rem;max-width:40ch;margin-top:10px}
+.foot nav{display:grid;grid-template-columns:repeat(2,auto);gap:8px 32px}
+.foot nav a{text-decoration:none;color:var(--mist);font-size:.88rem}
+.foot nav a:hover{color:#fff}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+.sponsor{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.sponsor img{height:110px;width:auto;flex:none}
+.sponsor p{display:grid;gap:4px}
+.sponsor span{font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.sponsor b{font-family:var(--f-script);font-style:italic;font-weight:500;font-size:1.35rem;color:#f3dcc4}
+@media (max-width:360px){.sponsor{flex-direction:column;text-align:center}.sponsor p{justify-items:center}}
+.foot .motto{font-family:var(--f-script);font-style:italic;font-size:1.3rem;color:var(--gold)}
+
+/* ---------- menu ---------- */
+.nav-actions{display:flex;align-items:center;gap:12px}
+.menu-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-content:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn:hover{background:rgba(255,255,255,.12)}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+.menu-btn[aria-expanded="true"]{background:var(--grad);border-color:transparent}
+.menu-btn[aria-expanded="true"] span{background:var(--ink)}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu{border-top:1px solid var(--line);background:var(--ink);max-height:calc(100vh - 72px);overflow-y:auto}
+.menu-in{display:grid;grid-template-columns:1.4fr .6fr;gap:32px;padding-block:28px 36px}
+.menu-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+.menu-links a{display:flex;align-items:baseline;gap:14px;text-decoration:none;font-weight:600;font-size:clamp(1.15rem,2.4vw,1.6rem);padding:12px 6px;border-bottom:1px solid var(--line);transition:color .2s,padding .2s}
+.menu-links a small{font-size:.72rem;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.menu-links a:hover{color:var(--gold);padding-left:12px}
+.menu-side{display:grid;gap:16px;align-content:start}
+.menu-side .handle{color:#fff}
+.menu-side .handle small{color:var(--mute)}
+@media (max-width:760px){.menu-in{grid-template-columns:1fr}.menu-links{grid-template-columns:1fr}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="CR Africa Egypt, back to top"><img class="logo" src="img/logo.webp" alt="Rotaract District 2451 and Rotaract Africa" width="485" height="120"></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#team">Team</a>
+      <a href="#initiatives">Initiatives</a>
+      <a href="#story">Our story</a>
+      <a href="#africa">Rotaract Africa</a>
+      <a href="#ras">RAS 2026</a>
+    </nav>
+    <div class="nav-actions">
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <div class="wrap menu-in">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="#about"><small>01</small>About</a>
+        <a href="#team"><small>02</small>Our team</a>
+        <a href="#initiatives"><small>03</small>Initiatives</a>
+        <a href="#story"><small>04</small>Our story</a>
+        <a href="#africa"><small>05</small>Rotaract Africa</a>
+        <a href="#leaders"><small>06</small>Leadership</a>
+        <a href="#ras"><small>07</small>RAS 2026</a>
+        <a href="#facts"><small>08</small>Did you know?</a>
+      </nav>
+      <div class="menu-side">
+        <span class="eyebrow" style="margin:0">Follow us</span>
+        <a class="handle" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@cregypt_africamdio<small>Egypt Country Representative</small></span></a>
+        <a class="handle" href="https://www.instagram.com/rotaractafrica_mdio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@rotaractafrica_mdio<small>Rotaract Africa MDIO</small></span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="badge"><b>2026/27</b>Egypt Country Representative</span>
+      <h1 class="lockup" aria-label="Beyond African Borders">
+        <span class="scr s1" aria-hidden="true">Beyond</span>
+        <span class="main" aria-hidden="true">African</span>
+        <span class="scr s2" aria-hidden="true">Borders</span>
+      </h1>
+      <p class="lede">We are Egypt's team to <b>Rotaract Africa MDIO</b>. We pair Rotaract clubs in District 2451 with clubs across the continent so they can learn from each other and build international projects together.</p>
+      <div class="ctas">
+        <span class="fx-layer">
+          <a class="box start-btn" style="--w:236px;--h:62px;--tr:15%" href="#initiatives">
+            <span class="text">See our initiatives</span>
+            <span class="btn-icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"/></svg></span>
+            <span class="circle-overlay"></span>
+          </a>
+        </span>
+        <a class="textlink" href="#team">Meet the team <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <div class="arch" aria-label="The 2026/27 team">
+      <div class="trio">
+        <img src="img/youssef.webp" alt="Youssef Aziz">
+        <img src="img/etreby.webp" alt="Mohamed El-Etreby">
+      </div>
+      <div class="tag"><b>Mohamed · Youssef</b><span>RY 2026/27</span></div>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div class="stat"><b class="gt">2023</b><span>District 2451 Egypt joins Rotaract Africa MDIO</span></div>
+    <div class="stat"><b class="gt">3rd</b><span>Egypt CR team, serving 2026/27</span></div>
+    <div class="stat"><b class="gt">2</b><span>continent-wide initiatives: AfriTales and Mosaic in Unity</span></div>
+    <div class="stat"><b class="gt">16</b><span>African districts that founded the MDIO in 2020</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">Our vision</span>
+      <p class="vision">To position Egypt as one of the <span class="gt">most active and connected communities</span> within Rotaract Africa, by fostering awareness, engagement, and sustainable collaboration.</p>
+      <p class="note">Create lasting impact</p>
+    </div>
+    <div>
+      <span class="eyebrow">Our mission</span>
+      <div class="mission">
+        <div class="mcard"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><h3>Educate</h3><p>Help Egyptian clubs understand Rotaract Africa and how to take part.</p></div>
+        <div class="mcard"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/></svg></span><h3>Unify</h3><p>Bring clubs across District 2451 together around shared goals.</p></div>
+        <div class="mcard"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 11l8-4M8 13l8 4"/></svg></span><h3>Connect</h3><p>Link Egyptian clubs with partner clubs in other African countries.</p></div>
+        <div class="mcard"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><h3>Deliver</h3><p>Turn those links into joint projects with real results.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">The team · 2026/27</span><h2 class="h2">The people <span class="scr gt">behind</span> the borders</h2></div>
+      <p>Two Rotaractors from District 2451, each with a club they founded.</p>
+    </div>
+    <div class="team">
+      <article class="member">
+        <div class="ph"><span class="role-chip">Country Representative</span><img src="img/etreby.webp" alt="Mohamed El-Etreby"></div>
+        <div class="bd">
+          <div><h3>Mohamed El-Etreby</h3><p class="role">Country Representative, Rotaract Africa · District 2451</p></div>
+          <p class="bio">Founded Rotaract Club of Giza El-Seid in 2023 and served as its first President, then joined the Rotaract Africa MDIO Digital Content Creator team.</p>
+          <ul class="journey">
+            <li><b>2025/26</b>Media, CR Africa team · Club Advisor</li>
+            <li><b>2024/25</b>President, RAC Giza El-Seid</li>
+            <li><b>2023/24</b>Founder &amp; first President, RAC Giza El-Seid</li>
+          </ul>
+        </div>
+      </article>
+      <article class="member">
+        <div class="ph"><span class="role-chip">Assistant CR</span><img src="img/youssef.webp" alt="Youssef Aziz"></div>
+        <div class="bd">
+          <div><h3>Youssef Aziz</h3><p class="role">Assistant Country Representative, Rotaract Africa MDIO · District 2451</p></div>
+          <p class="bio">Founded the Rotaract Club of Cairo Zamalek in 2024, led its public image, then served as its President.</p>
+          <ul class="journey">
+            <li><b>2026/27</b>Founder, IPP &amp; PI Director, RAC Cairo Zamalek</li>
+            <li><b>2025/26</b>President, RAC Cairo Zamalek</li>
+            <li><b>2024/25</b>PI Director, RAC Cairo Zamalek</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- INITIATIVES -->
+<section class="sec" id="initiatives">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Initiatives</span><h2 class="h2">Clubs from Egypt, <span class="scr gt">partners</span> across Africa</h2></div>
+      <p>Every initiative pairs a club in District 2451 with a club somewhere else on the continent.</p>
+    </div>
+    <div class="bento">
+      <article class="card feature tex" id="mosaic">
+        <div class="meta"><span class="chip">2025/26</span><span class="chip">March–April 2026</span></div>
+        <h3>Mosaic <span class="scr">in</span> Unity</h3>
+        <p>A mosaic is made of many unique pieces. Egyptian clubs were matched with clubs across Africa to run a cultural exchange, an awareness campaign, or a language exchange together.</p>
+        <ol class="steps">
+          <li>Clubs are matched. Pairs announced 23/3.</li>
+          <li>Partners agree on a project idea.</li>
+          <li>They run the activity together.</li>
+          <li>They share it as a collab post by 10/4.</li>
+        </ol>
+        <div class="flags">
+          <span><i>KE</i>Upper Hill, Kenya</span>
+          <span><i>NG</i>Isolo Metropolitan, Nigeria</span>
+          <span><i>TN</i>Manar Evo, Tunisia</span>
+          <span><i>GH</i>Ghana × Egypt, 10 April</span>
+        </div>
+      </article>
+      <article class="card side" id="afritales">
+        <div class="meta"><span class="chip">2025/26</span><span class="chip">October 2025</span></div>
+        <h3>AfriTales</h3>
+        <p>Clubs told their countries' stories of resilience and freedom, from the Suez Canal to the Battle of Adwa.</p>
+        <ol class="winners" aria-label="Winners">
+          <li><b>1st</b><span>RAC Alexandria East</span></li>
+          <li><b>2nd</b><span>RAC Finot</span></li>
+          <li><b>3rd</b><span>RAC Upper Hill &amp; RAC Kenya</span></li>
+        </ol>
+      </article>
+      <article class="card side">
+        <h3 style="font-size:1.3rem">The AfriTales judges</h3>
+        <p>Rtn Fred Asante, IUPP Logine Ali, and Rim Osama, Egypt CR. The closing ceremony was held on 20 October.</p>
+      </article>
+      <article class="card wide" id="bab">
+        <div style="display:grid;gap:14px">
+          <div class="meta"><span class="chip">2026/27</span><span class="chip">Hosted by RAC Cairo Zamalek</span></div>
+          <h3><span class="scr gt">Beyond</span> African <span class="scr gt">Borders</span></h3>
+          <p>The year's first training session, led by Mohamed El-Etreby.</p>
+        </div>
+        <ul class="agenda">
+          <li>Rotaract Africa's history</li>
+          <li>Meeting the Africa CR team face to face</li>
+          <li>How to run initiatives with clubs across Africa</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EGYPT STORY -->
+<section class="sec" id="story">
+  <div class="wrap story">
+    <div class="story-intro">
+      <span class="eyebrow">Our story</span>
+      <h2 class="h2">From one letter to a <span class="scr gt">full team</span></h2>
+      <p>How District 2451 found its place in Rotaract Africa.</p>
+      <nav class="yearnav" aria-label="Jump to year">
+        <a href="#y2021">2021</a><a href="#y2023">2023</a><a href="#y2024">2024/25</a><a href="#y2025">2025/26</a><a href="#y2026">2026/27</a>
+      </nav>
+    </div>
+    <ol class="rail">
+      <li class="stop" id="y2021">
+        <div class="stop-card">
+          <div class="stop-top"><span class="yr gt">2021</span><h3>A first seat at the table</h3></div>
+          <div class="media">
+            <img src="img/letter2021.webp" alt="Rotaract Africa letter dated 22 August 2021">
+            <p>On 22 August 2021, Rotaract Africa President Kennedy Gayah invited <b>Mohamed El-Shibiny</b> to the Strategic Planning and Implementation Committee 2021/22. Today he serves as DRR of District 2451.</p>
+          </div>
+        </div>
+      </li>
+      <li class="stop" id="y2023">
+        <div class="stop-card">
+          <div class="stop-top"><span class="yr gt">2023</span><h3>Protocol signing</h3></div>
+          <div class="media">
+            <img src="img/protocol2023.webp" alt="Protocol signing: Rotaract District 2451 Egypt now part of MDIO Africa">
+            <p>Rotaract <b>District 2451 Egypt</b> officially became part of Rotaract Africa MDIO.</p>
+          </div>
+        </div>
+      </li>
+      <li class="stop" id="y2024">
+        <div class="stop-card">
+          <div class="stop-top"><span class="yr gt">2024/25</span><h3>The 1st CR team</h3></div>
+          <div class="crew">
+            <div class="mate lead"><span class="av"><img src="img/nada.webp" alt=""></span><span><b>Nada Morsy</b><small>1st CR for Egypt</small></span></div>
+            <div class="mate"><span class="av"><img src="img/ahmed.webp" alt=""></span><span><b>Ahmed Hazem</b><small>Marketing Officer</small></span></div>
+            <div class="mate"><span class="av"><img src="img/nour.webp" alt=""></span><span><b>Nour Omran</b><small>CR Assistant</small></span></div>
+          </div>
+        </div>
+      </li>
+      <li class="stop" id="y2025">
+        <div class="stop-card">
+          <div class="stop-top"><span class="yr gt">2025/26</span><h3>The 2nd CR team</h3></div>
+          <p>Launched <a href="#afritales">AfriTales</a> and <a href="#mosaic">Mosaic in Unity</a>.</p>
+          <div class="crew">
+            <div class="mate lead"><span class="av"><img src="img/rim.webp" alt=""></span><span><b>Rim Osama</b><small>2nd CR for Egypt</small></span></div>
+            <div class="mate"><span class="av"><img src="img/hanin.webp" alt=""></span><span><b>Hanin Khairy</b><small>CR Assistant</small></span></div>
+            <div class="mate"><span class="av cut"><img src="img/etreby.webp" alt=""></span><span><b>Mohamed El-Etreby</b><small>Digital Content</small></span></div>
+            <div class="mate"><span class="av"><img src="img/ayten.webp" alt=""></span><span><b>Ayten Elkorany</b><small>Digital Content</small></span></div>
+          </div>
+        </div>
+      </li>
+      <li class="stop now" id="y2026">
+        <div class="stop-card">
+          <div class="stop-top"><span class="yr gt">2026/27</span><h3>The 3rd CR team</h3></div>
+          <div class="crew">
+            <div class="mate lead"><span class="av cut"><img src="img/etreby.webp" alt=""></span><span><b>Mohamed El-Etreby</b><small>Country Representative</small></span></div>
+            <div class="mate"><span class="av cut"><img src="img/youssef.webp" alt=""></span><span><b>Youssef Aziz</b><small>Assistant CR</small></span></div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ROTARACT AFRICA -->
+<section class="sec" id="africa">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Rotaract Africa</span><h2 class="h2">How the continent <span class="scr gt">came together</span></h2></div>
+    </div>
+    <div class="ra">
+      <div class="mdio-card tex">
+        <span class="big">MDIO</span>
+        <div class="exp"><span><b>M</b>ulti</span><span><b>D</b>istrict</span><span><b>I</b>nformation</span><span><b>O</b>rganization</span></div>
+        <p>Rotaract Africa is one organization that lets Rotaract districts across Africa share ideas, network, and act together.</p>
+      </div>
+      <ol class="miles">
+        <li class="mile"><span class="y gt">1968</span><div><h3>The first club</h3><p>Months after Rotary International launched Rotaract, the Rotaract Club of Durban, South Africa (District 9370) became the first club on the continent.</p></div></li>
+        <li class="mile"><span class="y gt">1972</span><div><h3>The oldest active club</h3><p>The Durban club was later closed, so the Rotaract Club of Mombasa, Kenya (District 9212) is the oldest club still running in the region.</p></div></li>
+        <li class="mile"><span class="y gt">2018</span><div><h3>The idea is born</h3><p>At a joint conference in Warri, Nigeria, Rotaractors from Ghana, South Africa and Nigeria ran a polio vaccination project. RI Director Olayinka Hakeem Babalola challenged them to turn that cooperation into one MDIO.</p></div></li>
+        <li class="mile"><span class="y gt">2018–20</span><div><h3>Drafting the by-laws</h3><p>DRRs from 14 African districts spent two years writing by-laws, aiming to bring every district on the continent in.</p></div></li>
+        <li class="mile"><span class="y gt">2020</span><div><h3>Rotaract Africa is founded</h3><p>On 18 October 2020, DRRs representing 16 districts passed the constitution and by-laws, and the Rotaract Africa MDIO was established.</p></div></li>
+        <li class="mile"><span class="y gt">2021</span><div><h3>Recognized by Rotary International</h3><p>With their District Governors' backing, Rotary International formally recognized Rotaract Africa on 25 May 2021.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="sec" id="leaders">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Leadership</span><h2 class="h2">Rotaract Africa <span class="scr gt">leaders</span></h2></div>
+      <div class="seg" role="tablist" aria-label="Leadership teams">
+        <button role="tab" id="tab-exec" aria-selected="true" aria-controls="p-exec">Executive Committee</button>
+        <button role="tab" id="tab-found" aria-selected="false" aria-controls="p-found">Founding team</button>
+      </div>
+    </div>
+    <div class="people" id="p-exec" role="tabpanel" aria-labelledby="tab-exec"></div>
+    <div class="people" id="p-found" role="tabpanel" aria-labelledby="tab-found" hidden></div>
+  </div>
+</section>
+
+<!-- RAS -->
+<section class="sec" id="ras">
+  <div class="wrap">
+    <div class="ras">
+      <div class="ras-main">
+        <span class="eyebrow" style="margin:0">Rotaract Africa Summit</span>
+        <h2>RAS 2026 in <span class="scr gt">San Pedro</span></h2>
+        <p>The yearly gathering of Rotaractors from across the continent: four days of exchange, service and celebration.</p>
+        <div class="ras-past"><span><b>2023</b> Nigeria</span><span><b>2024</b> Uganda</span><span><b>2025</b> Benin</span><span><b>2026</b> San Pedro</span></div>
+      </div>
+      <div class="ras-side tex">
+        <span class="when">19–22 November 2026</span>
+        <div class="cd">
+          <div><b>350</b><span>participants</span></div>
+          <div><b>26</b><span>countries</span></div>
+          <div><b>4</b><span>days</span></div>
+        </div>
+        <span class="status" id="countdown"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DID YOU KNOW -->
+<section class="sec" id="facts">
+  <div class="wrap">
+    <span class="eyebrow">Did you know?</span>
+    <div class="dyk">
+      <div class="fact"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><div><b>Zone 23 from 2028</b><span>Egypt moves into Rotary Zone 23 starting in 2028.</span></div></div>
+      <div class="fact"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><div><b>Region 27</b><span>Egypt is part of Rotary Region 27.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta tex">
+      <div>
+        <h2>Follow the <span class="scr">journey</span></h2>
+        <p>Stories from Egyptian clubs and their partners across Africa, calls for the next initiative, and the team's updates.</p>
+      </div>
+      <div class="cta-side">
+        <a class="handle" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@cregypt_africamdio<small>Egypt Country Representative</small></span></a>
+        <a class="handle" href="https://www.instagram.com/rotaractafrica_mdio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@rotaractafrica_mdio<small>Rotaract Africa MDIO</small></span></a>
+        <span class="fx-layer" style="margin-top:6px">
+          <a class="box start-btn on-grad" style="--w:240px;--h:62px;--tr:15%" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener">
+            <span class="text">Open Instagram</span>
+            <span class="btn-icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"/></svg></span>
+            <span class="circle-overlay"></span>
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" aria-label="Back to top"><img class="logo" src="img/logo.webp" alt="Rotaract District 2451 and Rotaract Africa" width="485" height="120"></a>
+      <p>The Egypt Country Representative team to Rotaract Africa MDIO.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#about">About</a><a href="#story">Our story</a>
+      <a href="#team">Team</a><a href="#africa">Rotaract Africa</a>
+      <a href="#initiatives">Initiatives</a><a href="#ras">RAS 2026</a>
+    </nav>
+    <span class="motto">Create lasting impact</span>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 CR Africa Egypt · Rotaract District 2451</span>
+  </div>
+  <div class="wrap sponsor">
+    <img src="img/celestia.webp" alt="" width="400" height="352" loading="lazy">
+    <p><span>Sponsored by</span><b>Celestia Marketing Solutions</b></p>
+  </div>
+</footer>
+
+<script>
+const mb=document.getElementById('menu-btn'),menu=document.getElementById('menu');
+function setMenu(open){mb.setAttribute('aria-expanded',open);mb.setAttribute('aria-label',open?'Close menu':'Open menu');menu.hidden=!open;}
+mb.addEventListener('click',()=>setMenu(menu.hidden));
+menu.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);mb.focus();}});
+const exec=[['nancy','Nancy Njeri','President'],['nahabwe','Nahabwe Abesage','Vice President'],['afoma','Afoma Okide','Secretary'],['lawal','Lawal M. Abiodun','Treasurer'],['samuel','Samuel Njuguna','TRF & Grants Chair'],['salim','Salim Ouedraogo','Director of Marketing, Communication & Digital Content'],['wilfried','Wilfried Ehounou','Director of Service Projects'],['judicael','Judicaël Zondode','Director of Membership'],['esther','Esther Bonyonga','Director of Learning & Development'],['maurice','Maurice Hounkanlin','Director of Information Technology'],['doris','Doris Arisa','IPP & Advisor']];
+const found=[['kennedy','Kennedy Gayah','Executive President'],['noah','Noah Nyabwana','Vice President'],['annety','Annety Kabwe','Secretary'],['karen','Karen Razanamaholy','Deputy Secretary'],['washima','Washima C. Iornder','Director of Learning & Knowledge Development'],['rex','Rex IP Omameh','Director of Marketing, Communications & Digital Content']];
+const card=([i,n,r])=>`<div class="person"><span class="ring"><img loading="lazy" src="img/${i}.webp" alt="${n}"></span><div><b>${n}</b><small>${r}</small></div></div>`;
+document.getElementById('p-exec').innerHTML=exec.map(card).join('');
+document.getElementById('p-found').innerHTML=found.map(card).join('');
+const tabs=[...document.querySelectorAll('#leaders [role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(o=>{o.setAttribute('aria-selected',o===t);document.getElementById(o.getAttribute('aria-controls')).hidden=o!==t;})));
+(function(){const el=document.getElementById('countdown');const s=new Date('2026-11-19T00:00:00'),e=new Date('2026-11-23T00:00:00'),n=new Date();
+ if(n<s){const d=Math.ceil((s-n)/864e5);el.textContent=`Starts in ${d} day${d===1?'':'s'}`;}
+ else if(n<e){el.textContent='Happening now';}
+ else{el.textContent='';}})();
+</script>
+
+</body>
+</html>
