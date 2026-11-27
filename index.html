@@ -352,6 +352,36 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 .menu-side .handle{color:#fff}
 .menu-side .handle small{color:var(--mute)}
 @media (max-width:760px){.menu-in{grid-template-columns:1fr}.menu-links{grid-template-columns:1fr}}
+
+/* ---------- updates (posted from /admin) ---------- */
+.updates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.upd{border-radius:var(--r-lg);background:var(--ink-2);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0}
+.upd .cov{position:relative;aspect-ratio:4/3;background:var(--ink-3);border:0;padding:0;cursor:zoom-in;display:block;width:100%}
+.upd .cov img{width:100%;height:100%;object-fit:cover}
+.upd .cov .more{position:absolute;right:12px;bottom:12px;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(19,48,43,.85);color:#fff}
+.upd .bd{padding:20px 22px 22px;display:grid;gap:10px;align-content:start}
+.upd time{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.upd h3{font-size:1.2rem}
+.upd p{color:var(--mist);font-size:.92rem;line-height:1.6;white-space:pre-line}
+.upd p.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.upd .toggle{justify-self:start;background:none;border:0;padding:0;font:600 .85rem var(--f-sans);color:var(--gold);cursor:pointer}
+.upd .strip{display:flex;gap:6px;flex-wrap:wrap}
+.upd .strip button{width:46px;height:46px;border-radius:8px;overflow:hidden;border:0;padding:0;cursor:zoom-in;background:var(--ink-3)}
+.upd .strip img{width:100%;height:100%;object-fit:cover}
+.upd.first{grid-column:span 2;grid-template-columns:1.2fr 1fr;grid-template-rows:none}
+.upd.first .cov{aspect-ratio:auto;height:100%;min-height:300px}
+.btn-more{margin-top:24px;font:600 .9rem var(--f-sans);color:#fff;background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 20px;cursor:pointer}
+.btn-more:hover{border-color:var(--teal)}
+@media (max-width:980px){.updates{grid-template-columns:repeat(2,minmax(0,1fr))}.upd.first{grid-column:1/-1}}
+@media (max-width:640px){.updates{grid-template-columns:1fr}.upd.first{grid-template-columns:1fr}.upd.first .cov{aspect-ratio:4/3;min-height:0}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,20,18,.94);display:grid;place-items:center;padding:max(56px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(56px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.1);color:#fff;width:46px;height:46px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb-x{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+.lb-nav.prev{left:calc(12px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.lb-nav.next{right:calc(12px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:.85rem;color:var(--mist)}
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -364,6 +394,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
       <a href="#about">About</a>
       <a href="#team">Team</a>
       <a href="#initiatives">Initiatives</a>
+      <a href="#updates" class="upd-link" hidden>Updates</a>
       <a href="#story">Our story</a>
       <a href="#africa">Rotaract Africa</a>
       <a href="#ras">RAS 2026</a>
@@ -378,6 +409,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
         <a href="#about"><small>01</small>About</a>
         <a href="#team"><small>02</small>Our team</a>
         <a href="#initiatives"><small>03</small>Initiatives</a>
+        <a href="#updates" class="upd-link" hidden><small>★</small>Updates</a>
         <a href="#story"><small>04</small>Our story</a>
         <a href="#africa"><small>05</small>Rotaract Africa</a>
         <a href="#leaders"><small>06</small>Leadership</a>
@@ -542,6 +574,25 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
     </div>
   </div>
 </section>
+
+<!-- UPDATES (filled from the admin page) -->
+<section class="sec" id="updates" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Updates</span><h2 class="h2">Latest from <span class="scr gt">the team</span></h2></div>
+      <p>News, events and projects from the Egypt CR team and the clubs we work with.</p>
+    </div>
+    <div class="updates" id="updates-list"></div>
+    <button class="btn-more" id="updates-more" hidden>Show more updates</button>
+  </div>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-x" id="lb-x" aria-label="Close">×</button>
+  <button class="lb-nav prev" id="lb-prev" aria-label="Previous image">‹</button>
+  <img id="lb-img" alt="">
+  <button class="lb-nav next" id="lb-next" aria-label="Next image">›</button>
+  <span class="lb-count" id="lb-count"></span>
+</div>
 
 <!-- EGYPT STORY -->
 <section class="sec" id="story">
@@ -744,6 +795,48 @@ tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(o=>{o.setAttribute('
  if(n<s){const d=Math.ceil((s-n)/864e5);el.textContent=`Starts in ${d} day${d===1?'':'s'}`;}
  else if(n<e){el.textContent='Happening now';}
  else{el.textContent='';}})();
+/* ---------- updates from /admin ---------- */
+(function(){
+  const sec=document.getElementById('updates'), list=document.getElementById('updates-list'), more=document.getElementById('updates-more');
+  if(!sec||location.protocol==='file:')return;
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const date=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  let all=[],shown=0;const PAGE=6;
+  function card(p,i){
+    const imgs=p.images||[];const long=(p.description||'').length>260;
+    return `<article class="upd${i===0&&imgs.length?' first':''}" data-i="${i}">
+      ${imgs.length?`<button class="cov" data-img="0" aria-label="Open photos for ${esc(p.title)}"><img src="${imgs[0]}" alt="" loading="lazy">${imgs.length>1?`<span class="more">${imgs.length} photos</span>`:''}</button>`:''}
+      <div class="bd"><time datetime="${esc(p.created_at)}">${date(p.created_at)}</time><h3>${esc(p.title)}</h3>
+      ${p.description?`<p class="${long?'clamp':''}">${esc(p.description)}</p>${long?'<button class="toggle" data-t>Read more</button>':''}`:''}
+      ${imgs.length>1?`<div class="strip">${imgs.slice(1,7).map((u,k)=>`<button data-img="${k+1}" aria-label="Open photo ${k+2}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+      </div></article>`;
+  }
+  function render(){list.innerHTML=all.slice(0,shown).map(card).join('');more.hidden=shown>=all.length;}
+  more.addEventListener('click',()=>{shown+=PAGE;render();});
+  fetch('/api/posts').then(r=>r.ok?r.json():{posts:[]}).then(d=>{
+    all=d.posts||[];if(!all.length)return;
+    shown=Math.min(PAGE,all.length);render();sec.hidden=false;
+    document.querySelectorAll('.upd-link').forEach(a=>a.hidden=false);
+    if(location.hash==='#updates')sec.scrollIntoView();
+  }).catch(()=>{});
+  // lightbox
+  const lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cnt=document.getElementById('lb-count');
+  let cur=[],k=0,back=null;
+  function open(imgs,i){cur=imgs;k=i;back=document.activeElement;draw();lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lb-x').focus();}
+  function draw(){im.src=cur[k];cnt.textContent=cur.length>1?`${k+1} / ${cur.length}`:'';document.getElementById('lb-prev').hidden=document.getElementById('lb-next').hidden=cur.length<2;}
+  function close(){lb.hidden=true;im.removeAttribute('src');document.body.style.overflow='';back&&back.focus();}
+  const step=d=>{k=(k+d+cur.length)%cur.length;draw();};
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const art=b.closest('.upd');const p=all[+art.dataset.i];
+    if(b.dataset.t!==undefined){const para=art.querySelector('p');const c=para.classList.toggle('clamp');b.textContent=c?'Read more':'Show less';return;}
+    if(b.dataset.img!==undefined)open(p.images,+b.dataset.img);
+  });
+  document.getElementById('lb-x').addEventListener('click',close);
+  document.getElementById('lb-prev').addEventListener('click',()=>step(-1));
+  document.getElementById('lb-next').addEventListener('click',()=>step(1));
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+})();
 </script>
 
 </body>

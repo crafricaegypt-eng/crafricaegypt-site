@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#13302b">
+<title>Admin · CR Africa Egypt</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#13302b;--ink-2:#183a34;--ink-3:#21483f;--line:rgba(255,255,255,.1);
+  --teal:#01afae;--gold:#e3b26b;--mist:#c4d9d2;--mute:#8eaea5;--danger:#ff8a80;
+  --grad:linear-gradient(120deg,#0bb0aa 0%,#5fb197 45%,#9db382 70%,#e3b26b 100%);
+  --f-sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-script:"Playfair Display",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:#fff;font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:960px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(19,48,43,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.top img{height:40px;width:auto}
+.top-actions{display:flex;gap:10px;align-items:center}
+main{padding-block:40px 80px;display:grid;gap:28px}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h1 .scr{font-family:var(--f-script);font-style:italic;font-weight:400}
+
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px);display:grid;gap:18px}
+.card h2{font-size:1.2rem;font-weight:600}
+label{display:grid;gap:6px;font-weight:500;font-size:.9rem}
+label small{color:var(--mute);font-weight:400}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:#fff;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+
+.btn{font:600 .92rem var(--f-sans);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;color:var(--ink);background:var(--grad);display:inline-flex;align-items:center;gap:8px}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn.ghost{background:transparent;color:var(--mist);border:1px solid var(--line)}
+.btn.ghost:hover{color:#fff;border-color:var(--mist)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid rgba(255,138,128,.4)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.drop{border:1.5px dashed rgba(255,255,255,.25);border-radius:16px;padding:22px;text-align:center;color:var(--mist);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--teal);background:rgba(1,175,174,.06)}
+.drop b{color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--ink)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(19,48,43,.85);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.thumb .n{position:absolute;left:6px;bottom:6px;font-size:.7rem;font-weight:600;background:rgba(19,48,43,.85);padding:1px 7px;border-radius:999px}
+
+.msg{font-size:.9rem;padding:10px 14px;border-radius:12px}
+.msg.err{background:rgba(255,138,128,.12);color:var(--danger)}
+.msg.ok{background:rgba(1,175,174,.14);color:#9ff0ec}
+
+.posts{display:grid;gap:14px}
+.post{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px;border-radius:16px;background:var(--ink);border:1px solid var(--line)}
+.post .cover{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--ink-3)}
+.post .cover img{width:100%;height:100%;object-fit:cover}
+.post .cover.none{display:grid;place-items:center;color:var(--mute);font-size:.75rem}
+.post h3{font-size:1.02rem;font-weight:600}
+.post .meta{font-size:.78rem;color:var(--mute)}
+.post p.d{color:var(--mist);font-size:.88rem;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .row{margin-top:8px}
+.post .edit{display:grid;gap:10px;grid-column:1/-1}
+.empty{color:var(--mute);text-align:center;padding:20px}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--danger)}
+@media (max-width:520px){.post{grid-template-columns:1fr}.post .cover{aspect-ratio:16/9}}
+
+.login{max-width:420px;margin:8vh auto 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" aria-label="Back to the website"><img src="img/logo.webp" alt="Rotaract District 2451 and Rotaract Africa" width="485" height="120"></a>
+    <div class="top-actions">
+      <a class="btn ghost" href="/#updates">View site</a>
+      <button class="btn ghost" id="logout" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Sign in -->
+  <section id="login-view" class="login" hidden>
+    <form class="card" id="login-form">
+      <div><span class="eyebrow">Admin</span><h1>Sign <span class="scr">in</span></h1></div>
+      <label for="pw">Admin password<input type="password" id="pw" autocomplete="current-password" required></label>
+      <div class="msg err" id="login-msg" hidden></div>
+      <div class="row"><button class="btn" type="submit" id="login-btn">Sign in</button></div>
+    </form>
+  </section>
+
+  <!-- Setup missing -->
+  <section id="setup-view" class="card" hidden>
+    <h2>The admin page isn't connected yet</h2>
+    <p style="color:var(--mist)" id="setup-msg">The site's database or admin password still needs to be set in Cloudflare.</p>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="app-view" hidden style="display:grid;gap:28px">
+    <div><span class="eyebrow">Admin</span><h1>Post an <span class="scr">update</span></h1></div>
+
+    <form class="card" id="post-form">
+      <label for="title">Title<input type="text" id="title" maxlength="200" required placeholder="e.g. Mosaic in Unity: Egypt × Kenya"></label>
+      <label for="desc">Description <small>Line breaks are kept.</small><textarea id="desc" maxlength="5000" placeholder="What happened, who took part, and what's next."></textarea></label>
+      <div style="display:grid;gap:10px">
+        <span style="font-weight:500;font-size:.9rem">Images <small style="color:var(--mute);font-weight:400">Up to 10. The first one is the cover. Large photos are resized automatically.</small></span>
+        <label class="drop" id="drop" for="files"><span><b>Choose images</b> or drag them here</span>
+          <input type="file" id="files" accept="image/*" multiple hidden>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="msg" id="post-msg" hidden></div>
+      <div class="row"><button class="btn" type="submit" id="post-btn">Publish update</button></div>
+    </form>
+
+    <section class="card">
+      <h2>Published updates</h2>
+      <div class="posts" id="posts"><p class="empty">Loading…</p></div>
+    </section>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const show = (id) => { for (const v of ["login-view","setup-view","app-view"]) $("#"+v).hidden = v !== id; $("#logout").hidden = id !== "app-view"; };
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+function msg(el, text, kind){ el.textContent = text; el.className = "msg " + kind; el.hidden = !text; }
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, { credentials: "same-origin", ...opts });
+  let data = {}; try { data = await res.json(); } catch {}
+  if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong. Try again."), { status: res.status });
+  return data;
+}
+
+async function boot() {
+  try {
+    const s = await api("/api/login");
+    if (!s.configured) { show("setup-view"); return; }
+    if (s.signedIn) { show("app-view"); loadPosts(); } else { show("login-view"); $("#pw").focus(); }
+  } catch (e) {
+    show("setup-view"); $("#setup-msg").textContent = "The admin service could not be reached. " + e.message;
+  }
+}
+
+$("#login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#login-btn"); btn.disabled = true; msg($("#login-msg"), "", "err");
+  try {
+    await api("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
+    $("#pw").value = ""; show("app-view"); loadPosts();
+  } catch (err) { msg($("#login-msg"), err.message, "err"); }
+  btn.disabled = false;
+});
+
+$("#logout").addEventListener("click", async () => { await api("/api/login", { method: "DELETE" }).catch(() => {}); show("login-view"); });
+
+/* ---------- images: resize in the browser before upload ---------- */
+let picked = []; // {file: Blob, url}
+const MAX_SIDE = 1600;
+async function shrink(file) {
+  if (file.type === "image/gif") return file;
+  const bmp = await createImageBitmap(file).catch(() => null);
+  if (!bmp) return file;
+  const scale = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  let q = 0.85, blob;
+  do { blob = await new Promise((r) => c.toBlob(r, "image/webp", q)); q -= 0.1; } while (blob && blob.size > 1_500_000 && q > 0.4);
+  return blob && blob.type === "image/webp" ? blob : await new Promise((r) => c.toBlob(r, "image/jpeg", 0.82));
+}
+async function addFiles(list) {
+  const files = [...list].filter((f) => f.type.startsWith("image/"));
+  for (const f of files) {
+    if (picked.length >= 10) { msg($("#post-msg"), "You can add up to 10 images.", "err"); break; }
+    const blob = await shrink(f);
+    picked.push({ file: blob, url: URL.createObjectURL(blob) });
+  }
+  renderThumbs();
+}
+function renderThumbs() {
+  $("#thumbs").innerHTML = picked.map((p, i) => `<div class="thumb"><img src="${p.url}" alt=""><span class="n">${i === 0 ? "Cover" : i + 1}</span><button type="button" data-i="${i}" aria-label="Remove image ${i + 1}">×</button></div>`).join("");
+}
+$("#thumbs").addEventListener("click", (e) => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  URL.revokeObjectURL(picked[i].url); picked.splice(Number(i), 1); renderThumbs();
+});
+$("#files").addEventListener("change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter","dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
+
+/* ---------- publish ---------- */
+$("#post-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#post-btn"); btn.disabled = true; btn.textContent = "Publishing…"; msg($("#post-msg"), "", "ok");
+  const fd = new FormData();
+  fd.append("title", $("#title").value);
+  fd.append("description", $("#desc").value);
+  picked.forEach((p, i) => fd.append("images", p.file, `image-${i + 1}.${p.file.type.split("/")[1] || "jpg"}`));
+  try {
+    await api("/api/posts", { method: "POST", body: fd });
+    $("#title").value = ""; $("#desc").value = ""; picked.forEach((p) => URL.revokeObjectURL(p.url)); picked = []; renderThumbs();
+    msg($("#post-msg"), "Published. It's now on the website.", "ok");
+    loadPosts();
+  } catch (err) {
+    if (err.status === 401) { show("login-view"); msg($("#login-msg"), "Your session ended. Sign in again, then publish.", "err"); }
+    else msg($("#post-msg"), err.message, "err");
+  }
+  btn.disabled = false; btn.textContent = "Publish update";
+});
+
+/* ---------- list, edit, delete ---------- */
+let posts = [];
+async function loadPosts() {
+  try { posts = (await api("/api/posts?fresh=" + Date.now())).posts; } catch (e) { $("#posts").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
+  if (!posts.length) { $("#posts").innerHTML = `<p class="empty">No updates yet. Your first one will appear here and on the website.</p>`; return; }
+  $("#posts").innerHTML = posts.map((p) => `
+    <article class="post" data-id="${p.id}">
+      <div class="cover ${p.images.length ? "" : "none"}">${p.images.length ? `<img src="${p.images[0]}" alt="" loading="lazy">` : "No image"}</div>
+      <div>
+        <h3>${esc(p.title)}</h3>
+        <div class="meta">${fmtDate(p.created_at)} · ${p.images.length} image${p.images.length === 1 ? "" : "s"}</div>
+        ${p.description ? `<p class="d">${esc(p.description)}</p>` : ""}
+        <div class="row actions"><button class="btn ghost" data-act="edit">Edit text</button><button class="btn danger" data-act="ask">Delete</button></div>
+      </div>
+    </article>`).join("");
+}
+$("#posts").addEventListener("click", async (e) => {
+  const act = e.target.dataset.act; if (!act) return;
+  const art = e.target.closest(".post"); const id = Number(art.dataset.id); const p = posts.find((x) => x.id === id);
+  const actions = art.querySelector(".actions");
+  if (act === "ask") {
+    actions.innerHTML = `<span class="confirm">Delete “${esc(p.title)}” and its images? This can't be undone.</span><button class="btn danger" data-act="del">Delete</button><button class="btn ghost" data-act="cancel">Keep it</button>`;
+  } else if (act === "cancel") { loadPosts(); }
+  else if (act === "del") {
+    e.target.disabled = true;
+    try { await api(`/api/posts/${id}`, { method: "DELETE" }); loadPosts(); } catch (err) { actions.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); }
+  } else if (act === "edit") {
+    art.insertAdjacentHTML("beforeend", `<form class="edit">
+      <label>Title<input type="text" name="t" maxlength="200" required value="${esc(p.title)}"></label>
+      <label>Description<textarea name="d" maxlength="5000">${esc(p.description)}</textarea></label>
+      <div class="row"><button class="btn" type="submit">Save changes</button><button class="btn ghost" type="button" data-act="cancel">Cancel</button></div></form>`);
+    actions.hidden = true;
+    art.querySelector(".edit").addEventListener("submit", async (ev) => {
+      ev.preventDefault(); const f = ev.target;
+      try { await api(`/api/posts/${id}`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: f.t.value, description: f.d.value }) }); loadPosts(); }
+      catch (err) { f.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); }
+    });
+  }
+});
+
+boot();
+</script>
+</body>
+</html>
