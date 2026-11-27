@@ -79,7 +79,23 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .post .edit{display:grid;gap:10px;grid-column:1/-1}
 .empty{color:var(--mute);text-align:center;padding:20px}
 .confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--danger)}
-@media (max-width:520px){.post{grid-template-columns:1fr}.post .cover{aspect-ratio:16/9}}
+@media (max-width:520px){.post{grid-template-columns:1fr}.post .cover{aspect-ratio:16/9}.post .cover.none{display:none}}
+/* phones */
+.btn{white-space:nowrap;text-decoration:none}
+input[type=text],textarea{font-size:16px} /* stops iPhone zooming in on focus */
+@media (max-width:560px){
+  .top-in{min-height:60px;gap:10px}
+  .top img{height:32px}
+  .top-actions{gap:6px}
+  .top .btn{padding:8px 12px;font-size:.8rem}
+  main{padding-block:24px 56px;gap:20px}
+  .card{padding:16px;border-radius:16px;gap:16px}
+  .post{padding:12px;gap:12px}
+  #post-form .row .btn{width:100%;justify-content:center;padding:14px 20px}
+  .post .row .btn{flex:1;justify-content:center}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .drop{padding:18px 12px}
+}
 
 .who{font-size:.82rem;color:var(--mist)}
 .who b{color:#fff;font-weight:600}

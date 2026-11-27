@@ -86,10 +86,10 @@ h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.015
 .box{--w:100px;--h:100px;--r:9999px;--tr:25%;position:relative;z-index:5;width:var(--w);height:var(--h);display:flex;justify-content:center;align-items:center;border-radius:var(--r);border:1px double rgba(51,51,51,.08);
   box-shadow:inset 2px -2px 1px -1px rgba(255,255,255,.9),inset -2px 2px 1px -1px rgba(255,255,255,.9),inset 6px -6px 1px -6px rgba(255,255,255,.55),inset -6px 6px 1px -6px rgba(255,255,255,.55),inset 0 0 2px rgba(0,0,0,.8),0 4px 8px rgba(0,0,0,.2);
   background:rgba(255,255,255,.05);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);cursor:pointer;user-select:none;text-decoration:none;color:#fff}
-.box::before{content:"";position:absolute;z-index:1;top:35%;left:50%;transform:translateX(-50%);width:calc(var(--w) - 16px);height:calc(var(--h) - 16px);border-radius:var(--r);border:1px solid rgba(0,0,0,.9);filter:blur(8px);pointer-events:none}
+.box::before{content:"";position:absolute;z-index:1;top:35%;left:50%;transform:translateX(-50%);width:calc(100% - 16px);height:calc(100% - 16px);border-radius:var(--r);border:1px solid rgba(0,0,0,.9);filter:blur(8px);pointer-events:none}
 .box::after{z-index:6;content:"";position:absolute;inset:0;border-radius:var(--r);filter:blur(7px);pointer-events:none;background:linear-gradient(45deg,rgba(255,255,255,.8) 0%,transparent var(--tr),transparent calc(100% - var(--tr)),rgba(255,255,255,.8) 100%)}
-.box .circle-overlay{position:absolute;width:calc(var(--w) - 9px);height:calc(var(--h) - 9px);border:1px solid rgba(255,255,255,.2);border-radius:var(--r);filter:blur(1px);pointer-events:none}
-.start-btn{padding:0 .55rem 0 1.4rem;gap:1rem;justify-content:space-between;transition:.25s}
+.box .circle-overlay{position:absolute;inset:4.5px;border:1px solid rgba(255,255,255,.2);border-radius:var(--r);filter:blur(1px);pointer-events:none}
+.start-btn{width:auto;padding:0 9px 0 26px;gap:18px;justify-content:space-between;transition:.25s}
 .start-btn .text{position:relative;z-index:7;font-weight:600;font-size:var(--fs,1.05rem);white-space:nowrap;filter:drop-shadow(0 25px 3px rgba(0,0,0,.15))}
 .start-btn .btn-icon{position:relative;z-index:7;flex:none;width:calc(var(--h) - 18px);height:calc(var(--h) - 18px);display:flex;justify-content:center;align-items:center;background:var(--grad);border-radius:50%;box-shadow:0 0 6px rgba(0,0,0,.3);transition:.25s}
 .start-btn .btn-icon svg{width:38%;fill:var(--ink)}
@@ -132,6 +132,7 @@ footer .brand .logo{height:46px}
 .hero-copy .lede{color:var(--mist);font-size:clamp(1rem,1.5vw,1.12rem);max-width:48ch}
 .hero-copy .lede b{color:#fff;font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+@media (max-width:480px){.ctas{display:grid;gap:18px;justify-items:start}.ctas .fx-layer{width:100%}.ctas .start-btn{width:100%;--h:58px}}
 .arch{position:relative;justify-self:center;width:min(100%,470px);aspect-ratio:5/6;border-radius:999px 999px var(--r-lg) var(--r-lg);background:var(--grad-v);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .arch::before{content:"";position:absolute;inset:0;background:url(img/pattern.webp) 0 0/320px repeat;opacity:.12;pointer-events:none}
 .arch{isolation:isolate}
@@ -441,7 +442,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
       <p class="lede">We are Egypt's team to <b>Rotaract Africa MDIO</b>. We pair Rotaract clubs in District 2451 with clubs across the continent so they can learn from each other and build international projects together.</p>
       <div class="ctas">
         <span class="fx-layer">
-          <a class="box start-btn" style="--w:236px;--h:62px;--tr:15%" href="#initiatives">
+          <a class="box start-btn" style="--h:58px;--tr:15%" href="#initiatives">
             <span class="text">See our initiatives</span>
             <span class="btn-icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"/></svg></span>
             <span class="circle-overlay"></span>
@@ -746,7 +747,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
         <a class="handle" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@cregypt_africamdio<small>Egypt Country Representative</small></span></a>
         <a class="handle" href="https://www.instagram.com/rotaractafrica_mdio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>@rotaractafrica_mdio<small>Rotaract Africa MDIO</small></span></a>
         <span class="fx-layer" style="margin-top:6px">
-          <a class="box start-btn on-grad" style="--w:240px;--h:62px;--tr:15%" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener">
+          <a class="box start-btn on-grad" style="--h:62px;--tr:15%" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener">
             <span class="text">Open Instagram</span>
             <span class="btn-icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.180132 473.232045 322.354755 16.406668c-21.413706-21.413706-56.121182-21.413706-77.534887 0-21.413706 21.413706-21.413706 56.122205 0 77.534887l418.057421 418.057421L244.819868 930.057421c-21.413706 21.413706-21.413706 56.122205 0 77.534887 10.706853 10.706853 24.759917 16.059767 38.767955 16.059767s28.061103-5.353938 38.767955-16.059767L779.180132 550.767955C800.593837 529.35425 800.593837 494.64575 779.180132 473.232045z"/></svg></span>
             <span class="circle-overlay"></span>
