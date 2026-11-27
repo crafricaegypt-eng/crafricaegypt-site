@@ -25,7 +25,7 @@
 html{background:var(--ink)}
 body{margin:0;background:var(--ink);color:#fff;font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 h1,h2,h3,p{margin:0}
 .wrap{max-width:960px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
@@ -81,7 +81,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 .confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--danger)}
 @media (max-width:520px){.post{grid-template-columns:1fr}.post .cover{aspect-ratio:16/9}}
 
-.login{max-width:420px;margin:8vh auto 0}
+.who{font-size:.82rem;color:var(--mist)}
+.who b{color:#fff;font-weight:600}
+.by{font-size:.8rem;color:var(--gold);font-weight:500}
+@media (max-width:560px){.who{display:none}}
 </style>
 </head>
 <body>
@@ -90,26 +93,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal)}
     <a href="/" aria-label="Back to the website"><img src="img/logo.webp" alt="Rotaract District 2451 and Rotaract Africa" width="485" height="120"></a>
     <div class="top-actions">
       <a class="btn ghost" href="/#updates">View site</a>
-      <button class="btn ghost" id="logout" hidden>Sign out</button>
+      <span class="who" id="who" hidden></span>
+      <a class="btn ghost" id="logout" href="/cdn-cgi/access/logout" hidden>Sign out</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- Sign in -->
-  <section id="login-view" class="login" hidden>
-    <form class="card" id="login-form">
-      <div><span class="eyebrow">Admin</span><h1>Sign <span class="scr">in</span></h1></div>
-      <label for="pw">Admin password<input type="password" id="pw" autocomplete="current-password" required></label>
-      <div class="msg err" id="login-msg" hidden></div>
-      <div class="row"><button class="btn" type="submit" id="login-btn">Sign in</button></div>
-    </form>
-  </section>
-
   <!-- Setup missing -->
   <section id="setup-view" class="card" hidden>
-    <h2>The admin page isn't connected yet</h2>
-    <p style="color:var(--mist)" id="setup-msg">The site's database or admin password still needs to be set in Cloudflare.</p>
+    <h2 id="setup-title">The admin page isn't connected yet</h2>
+    <p style="color:var(--mist)" id="setup-msg">Email sign-in still needs to be set up in Cloudflare.</p>
+    <div class="row"><a class="btn ghost" href="/cdn-cgi/access/logout">Sign in with another email</a></div>
   </section>
 
   <!-- Dashboard -->
@@ -139,39 +134,31 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal)}
 
 <script>
 const $ = (s) => document.querySelector(s);
-const show = (id) => { for (const v of ["login-view","setup-view","app-view"]) $("#"+v).hidden = v !== id; $("#logout").hidden = id !== "app-view"; };
-const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show = (id) => { for (const v of ["setup-view","app-view"]) $("#"+v).hidden = v !== id; $("#logout").hidden = $("#who").hidden = id !== "app-view"; };
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 function msg(el, text, kind){ el.textContent = text; el.className = "msg " + kind; el.hidden = !text; }
 
 async function api(path, opts = {}) {
-  const res = await fetch(path, { credentials: "same-origin", ...opts });
+  const res = await fetch(path, { credentials: "same-origin", redirect: "manual", ...opts });
+  if (res.type === "opaqueredirect" || res.status === 0) throw Object.assign(new Error("Your sign-in expired. Reload the page to sign in again."), { status: 401 });
   let data = {}; try { data = await res.json(); } catch {}
   if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong. Try again."), { status: res.status });
   return data;
 }
+function fail(e) {
+  show("setup-view");
+  $("#setup-title").textContent = e.status === 403 ? "This email can't manage the website" : "The admin page isn't available";
+  $("#setup-msg").textContent = e.status === 403 ? "Only the CR team's admin emails can post updates. Sign out and use one of those." : e.message;
+}
 
 async function boot() {
   try {
-    const s = await api("/api/login");
-    if (!s.configured) { show("setup-view"); return; }
-    if (s.signedIn) { show("app-view"); loadPosts(); } else { show("login-view"); $("#pw").focus(); }
-  } catch (e) {
-    show("setup-view"); $("#setup-msg").textContent = "The admin service could not be reached. " + e.message;
-  }
+    const me = await api("/api/admin/me");
+    $("#who").innerHTML = `Signed in as <b>${esc(me.name)}</b>`;
+    show("app-view"); loadPosts();
+  } catch (e) { fail(e); }
 }
-
-$("#login-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const btn = $("#login-btn"); btn.disabled = true; msg($("#login-msg"), "", "err");
-  try {
-    await api("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
-    $("#pw").value = ""; show("app-view"); loadPosts();
-  } catch (err) { msg($("#login-msg"), err.message, "err"); }
-  btn.disabled = false;
-});
-
-$("#logout").addEventListener("click", async () => { await api("/api/login", { method: "DELETE" }).catch(() => {}); show("login-view"); });
 
 /* ---------- images: resize in the browser before upload ---------- */
 let picked = []; // {file: Blob, url}
@@ -219,13 +206,12 @@ $("#post-form").addEventListener("submit", async (e) => {
   fd.append("description", $("#desc").value);
   picked.forEach((p, i) => fd.append("images", p.file, `image-${i + 1}.${p.file.type.split("/")[1] || "jpg"}`));
   try {
-    await api("/api/posts", { method: "POST", body: fd });
+    await api("/api/admin/posts", { method: "POST", body: fd });
     $("#title").value = ""; $("#desc").value = ""; picked.forEach((p) => URL.revokeObjectURL(p.url)); picked = []; renderThumbs();
     msg($("#post-msg"), "Published. It's now on the website.", "ok");
     loadPosts();
   } catch (err) {
-    if (err.status === 401) { show("login-view"); msg($("#login-msg"), "Your session ended. Sign in again, then publish.", "err"); }
-    else msg($("#post-msg"), err.message, "err");
+    msg($("#post-msg"), err.message, "err");
   }
   btn.disabled = false; btn.textContent = "Publish update";
 });
@@ -233,7 +219,7 @@ $("#post-form").addEventListener("submit", async (e) => {
 /* ---------- list, edit, delete ---------- */
 let posts = [];
 async function loadPosts() {
-  try { posts = (await api("/api/posts?fresh=" + Date.now())).posts; } catch (e) { $("#posts").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
+  try { posts = (await api("/api/admin/posts")).posts; } catch (e) { $("#posts").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
   if (!posts.length) { $("#posts").innerHTML = `<p class="empty">No updates yet. Your first one will appear here and on the website.</p>`; return; }
   $("#posts").innerHTML = posts.map((p) => `
     <article class="post" data-id="${p.id}">
@@ -241,6 +227,7 @@ async function loadPosts() {
       <div>
         <h3>${esc(p.title)}</h3>
         <div class="meta">${fmtDate(p.created_at)} · ${p.images.length} image${p.images.length === 1 ? "" : "s"}</div>
+        <div class="by">Posted by ${esc(p.author_name || "someone before sign-in was added")}${p.edited_by_name ? ` · edited by ${esc(p.edited_by_name)}` : ""}</div>
         ${p.description ? `<p class="d">${esc(p.description)}</p>` : ""}
         <div class="row actions"><button class="btn ghost" data-act="edit">Edit text</button><button class="btn danger" data-act="ask">Delete</button></div>
       </div>
@@ -255,7 +242,7 @@ $("#posts").addEventListener("click", async (e) => {
   } else if (act === "cancel") { loadPosts(); }
   else if (act === "del") {
     e.target.disabled = true;
-    try { await api(`/api/posts/${id}`, { method: "DELETE" }); loadPosts(); } catch (err) { actions.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); }
+    try { await api(`/api/admin/posts/${id}`, { method: "DELETE" }); loadPosts(); } catch (err) { actions.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); }
   } else if (act === "edit") {
     art.insertAdjacentHTML("beforeend", `<form class="edit">
       <label>Title<input type="text" name="t" maxlength="200" required value="${esc(p.title)}"></label>
@@ -264,7 +251,7 @@ $("#posts").addEventListener("click", async (e) => {
     actions.hidden = true;
     art.querySelector(".edit").addEventListener("submit", async (ev) => {
       ev.preventDefault(); const f = ev.target;
-      try { await api(`/api/posts/${id}`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: f.t.value, description: f.d.value }) }); loadPosts(); }
+      try { await api(`/api/admin/posts/${id}`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ title: f.t.value, description: f.d.value }) }); loadPosts(); }
       catch (err) { f.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); }
     });
   }

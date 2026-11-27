@@ -56,6 +56,8 @@ body{background:var(--ink);color:var(--white);font-family:var(--f-sans);font-siz
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 a{color:inherit}
 img{display:block;max-width:100%}
+/* Photos can't be dragged out, long-pressed or right-clicked to save. */
+img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 h1,h2,h3,h4,p{margin:0}
 h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.015em}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
@@ -836,6 +838,12 @@ tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(o=>{o.setAttribute('
   document.getElementById('lb-next').addEventListener('click',()=>step(1));
   lb.addEventListener('click',e=>{if(e.target===lb)close();});
   addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+})();
+/* ---------- discourage saving photos ---------- */
+(function(){
+  const isPhoto=t=>t&&(t.tagName==='IMG'||t.closest&&t.closest('.arch,.member .ph,.cov,.strip,.lb,.ring,.av,.media,.upd'));
+  document.addEventListener('contextmenu',e=>{if(isPhoto(e.target))e.preventDefault();});
+  document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
 })();
 </script>
 
