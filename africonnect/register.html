@@ -456,9 +456,9 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 .ac-rules li{counter-increment:r;display:flex;gap:12px;align-items:center;font-size:.92rem;color:var(--mist)}
 .ac-rules li::before{content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid var(--line);display:grid;place-items:center;font-size:.76rem;font-weight:700;color:#fff}
 .ac-form{display:grid;gap:18px;min-width:0}
-.ac-form fieldset{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--ink-2);padding:clamp(20px,3vw,30px);display:grid;gap:18px;min-width:0}
-.ac-form legend{float:left;width:100%;display:flex;align-items:center;gap:12px;padding:0;font-size:1.12rem;font-weight:700}
-.ac-form legend span{width:30px;height:30px;border-radius:50%;background:var(--grad);color:var(--ink);display:grid;place-items:center;font-size:.85rem}
+.ac-form .fs{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--ink-2);padding:clamp(20px,3vw,30px);display:grid;gap:18px;min-width:0}
+.ac-form .lg{display:flex;align-items:center;gap:12px;margin:0;padding:0;font-size:1.12rem;font-weight:700;line-height:1.2;letter-spacing:0}
+.ac-form .lg span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);color:var(--ink);display:grid;place-items:center;font-size:.85rem}
 .ac-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;clear:both}
 .f{display:grid;gap:7px;font-size:.84rem;font-weight:600;color:var(--mist);min-width:0}
 .f.full{grid-column:1/-1}
@@ -486,7 +486,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 .tk.t1 input:checked+span{background:linear-gradient(150deg,#0e8f8c,#14453e);box-shadow:0 0 0 2px var(--teal)}
 .tk.t2 input:checked+span{background:linear-gradient(150deg,#a9803f,#3a3a24);box-shadow:0 0 0 2px var(--gold)}
 .tk input:checked+span small{color:#fff}
-.tk input:focus-visible+span,.seg2 input:focus-visible+span,.chips input:focus-visible+span,.tick input:focus-visible+span::before{outline:3px solid var(--gold);outline-offset:3px}
+.tk input:focus-visible+span,.seg2 input:focus-visible+span,.chips input:focus-visible+span,.tick input:focus-visible+.bx{outline:3px solid var(--gold);outline-offset:3px}
 .q{font-size:.84rem;font-weight:600;color:var(--mist);margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{cursor:pointer;position:relative}
@@ -497,12 +497,11 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 .seg2 span{display:block;text-align:center;padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--mist);white-space:nowrap;transition:.2s}
 .seg2 input:checked+span{background:var(--grad);color:var(--ink)}
 .ticks{display:grid;gap:12px;padding:4px 6px}
-.tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:.92rem;color:var(--mist);position:relative}
-.tick input{position:absolute;opacity:0}
-.tick span::before{content:"";flex:none;display:inline-block;vertical-align:-5px;width:22px;height:22px;margin-right:12px;border-radius:7px;border:1.5px solid rgba(255,255,255,.3);background:rgba(19,48,43,.6) center/14px no-repeat;transition:.2s}
-.tick span{display:block;padding-left:34px;text-indent:-34px}
-.tick input:checked+span::before{background-color:var(--teal);border-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313302b' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
-.tick.bad span::before{border-color:#e98a7a}
+.tick{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;cursor:pointer;font-size:.92rem;line-height:1.45;color:var(--mist);position:relative}
+.tick input{position:absolute;opacity:0;width:1px;height:1px}
+.tick .bx{width:22px;height:22px;margin-top:0;border-radius:7px;border:1.5px solid rgba(255,255,255,.3);background:rgba(19,48,43,.6) center/14px no-repeat;transition:.2s}
+.tick input:checked+.bx{background-color:var(--teal);border-color:var(--teal);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313302b' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.tick.bad .bx{border-color:#e98a7a}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .submit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:6px 6px 0}
 .ac-submit{font:inherit;cursor:pointer}
@@ -555,6 +554,10 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 @media (max-width:400px){.seg2{grid-template-columns:1fr}}
 @media (min-width:981px) and (max-width:1180px){.ac-hero-in{grid-template-columns:1fr .8fr}.ac-facts li{padding:16px 14px}}
 .card.wide.ac-card>div:last-child{align-self:center}
+
+.ac-form .ticks{padding:0}
+.ac-form .fs-end .submit{padding:0;border-top:1px solid var(--line);padding-top:20px}
+.tick.bad-t .bx{border-color:#e98a7a;box-shadow:0 0 0 4px rgba(233,138,122,.15)}
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -621,8 +624,8 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
     </aside>
 
     <form class="ac-form" id="ac-form" novalidate>
-      <fieldset>
-        <legend><span>1</span>Your club</legend>
+      <div class="fs" role="group" aria-labelledby="fs1">
+        <h2 class="lg" id="fs1"><span>1</span>Your club</h2>
         <div class="row">
           <label class="f full"><span class="l">Club name <i>*</i></span><input name="club" required placeholder="Rotaract Club of …" autocomplete="organization"></label>
           <label class="f"><span class="l">Country <i>*</i></span><select name="country" required id="ac-country"><option value="" selected disabled>Select a country</option></select>
@@ -632,10 +635,10 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
           <label class="f"><span class="l">Active members <i>*</i></span><input name="members" required type="number" min="1" max="999" inputmode="numeric" placeholder="e.g. 20"></label>
           <label class="f full"><span class="l">Club Instagram</span><span class="pre"><b>@</b><input name="instagram" placeholder="clubhandle" autocapitalize="off"></span></label>
         </div>
-      </fieldset>
+      </div>
 
-      <fieldset>
-        <legend><span>2</span>Club representative</legend>
+      <div class="fs" role="group" aria-labelledby="fs2">
+        <h2 class="lg" id="fs2"><span>2</span>Club representative</h2>
         <div class="row">
           <label class="f"><span class="l">Full name <i>*</i></span><input name="rep_name" required autocomplete="name"></label>
           <label class="f"><span class="l">Role in the club <i>*</i></span><input name="rep_role" required placeholder="e.g. Club Service Director"></label>
@@ -644,10 +647,10 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
           <label class="f"><span class="l">Club president <i>*</i></span><input name="pres_name" required></label>
           <label class="f"><span class="l">President's email <i>*</i></span><input name="pres_email" required type="email"></label>
         </div>
-      </fieldset>
+      </div>
 
-      <fieldset>
-        <legend><span>3</span>Track</legend>
+      <div class="fs" role="group" aria-labelledby="fs3">
+        <h2 class="lg" id="fs3"><span>3</span>Track</h2>
         <div class="tracks" role="radiogroup">
           <label class="tk t1"><input type="radio" name="track" value="stronger" required><span><small>01</small><b>Stronger Clubs</b>People &amp; Membership</span></label>
           <label class="tk t2"><input type="radio" name="track" value="smarter"><span><small>02</small><b>Smarter Clubs</b>Leadership &amp; Club Operations</span></label>
@@ -656,19 +659,19 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
           <p class="q">Focus area <i>*</i></p>
           <div class="chips" id="ac-chips"></div>
         </div>
-      </fieldset>
+      </div>
 
-      <fieldset>
-        <legend><span>4</span>Your challenge</legend>
+      <div class="fs" role="group" aria-labelledby="fs4">
+        <h2 class="lg" id="fs4"><span>4</span>Your challenge</h2>
         <label class="f full"><span class="l">What internal challenge will your club improve? <i>*</i></span><textarea name="challenge" required maxlength="500" rows="3" placeholder="e.g. Only 8 of our 20 members attend regular meetings."></textarea>
           <small class="count" data-for="challenge">0 / 500</small>
         </label>
         <label class="f full"><span class="l">How will you measure your starting point?</span><textarea name="baseline" maxlength="300" rows="2" placeholder="e.g. Attendance at the last 4 meetings."></textarea>
         </label>
-      </fieldset>
+      </div>
 
-      <fieldset>
-        <legend><span>5</span>Partner club</legend>
+      <div class="fs" role="group" aria-labelledby="fs5">
+        <h2 class="lg" id="fs5"><span>5</span>Partner club</h2>
         <div class="seg2" role="radiogroup">
           <label><input type="radio" name="partner" value="pair" checked><span>Pair us with a club</span></label>
           <label><input type="radio" name="partner" value="have"><span>We already have a partner</span></label>
@@ -677,22 +680,25 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
           <label class="f"><span class="l">Partner club</span><input name="partner_club" placeholder="Rotaract Club of …"></label>
           <label class="f"><span class="l">Partner country</span><input name="partner_country" placeholder="Country"></label>
         </div>
-      </fieldset>
+      </div>
 
-      <div class="ticks">
-        <label class="tick"><input type="checkbox" name="ok_president" required><span>Our club president approves our participation.</span></label>
-        <label class="tick"><input type="checkbox" name="ok_privacy" required><span>Our proof item won't include members' names or private information.</span></label>
+      <div class="fs fs-end" role="group" aria-labelledby="fs6">
+        <h2 class="lg" id="fs6"><span>6</span>Confirm &amp; submit</h2>
+        <div class="ticks">
+          <label class="tick"><input type="checkbox" name="ok_president" required><i class="bx" aria-hidden="true"></i><span>Our club president approves our participation.</span></label>
+          <label class="tick"><input type="checkbox" name="ok_privacy" required><i class="bx" aria-hidden="true"></i><span>Our proof item won't include members' names or private information.</span></label>
+        </div>
+
+        <div class="submit">
+          <button class="box start-btn ac-submit" style="--h:62px;--tr:15%" type="submit">
+            <span class="text">Submit registration</span>
+            <span class="btn-icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.18 473.23 322.35 16.41c-21.41-21.41-56.12-21.41-77.53 0-21.41 21.41-21.41 56.12 0 77.53L662.88 512 244.82 930.06c-21.41 21.41-21.41 56.12 0 77.53 10.71 10.71 24.76 16.06 38.77 16.06s28.06-5.35 38.77-16.06l456.83-456.83c21.41-21.41 21.41-56.12 0-77.53z"/></svg></span>
+            <span class="circle-overlay"></span>
+          </button>
+          <p class="err" id="ac-err" role="alert" hidden></p>
+        </div>
       </div>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-
-      <div class="submit">
-        <button class="box start-btn ac-submit" style="--h:62px;--tr:15%" type="submit">
-          <span class="text">Submit registration</span>
-          <span class="btn-icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M779.18 473.23 322.35 16.41c-21.41-21.41-56.12-21.41-77.53 0-21.41 21.41-21.41 56.12 0 77.53L662.88 512 244.82 930.06c-21.41 21.41-21.41 56.12 0 77.53 10.71 10.71 24.76 16.06 38.77 16.06s28.06-5.35 38.77-16.06l456.83-456.83c21.41-21.41 21.41-56.12 0-77.53z"/></svg></span>
-          <span class="circle-overlay"></span>
-        </button>
-        <p class="err" id="ac-err" role="alert" hidden></p>
-      </div>
     </form>
 
     <div class="ac-done card tex" id="ac-done" hidden>
@@ -761,7 +767,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false)
   f.challenge.addEventListener('input',()=>{cnt.textContent=`${f.challenge.value.length} / 500`;});
 
   const err=document.getElementById('ac-err');
-  f.addEventListener('input',e=>{e.target.classList.remove('bad');const t=e.target.closest('.tick');t&&t.classList.remove('bad');});
+  f.addEventListener('input',e=>{e.target.classList.remove('bad');const t=e.target.closest('.tick');t&&t.classList.remove('bad-t');});
   f.addEventListener('submit',async e=>{
     e.preventDefault();err.hidden=true;
     const bad=[...f.querySelectorAll('[required]')].filter(el=>{
@@ -769,11 +775,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false)
       if(el.type==='checkbox')return !el.checked;
       return !el.checkValidity();
     });
-    f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
-    bad.forEach(el=>{if(el.type==='checkbox')el.closest('.tick').classList.add('bad');else if(el.type!=='radio')el.classList.add('bad');});
+    f.querySelectorAll('.bad,.bad-t').forEach(x=>x.classList.remove('bad','bad-t'));
+    bad.forEach(el=>{if(el.type==='checkbox')el.closest('.tick').classList.add('bad-t');else if(el.type!=='radio')el.classList.add('bad');});
     if(bad.length){
       const first=bad[0];err.textContent=first.name==='track'?'Choose a track.':first.name==='focus'?'Choose a focus area.':'Fill in the highlighted fields.';err.hidden=false;
-      (first.type==='radio'?first.closest('fieldset'):first).scrollIntoView({behavior:'smooth',block:'center'});
+      (first.type==='radio'?first.closest('.fs'):first).scrollIntoView({behavior:'smooth',block:'center'});
       if(first.type!=='radio'&&first.type!=='checkbox')setTimeout(()=>first.focus({preventScroll:true}),350);
       return;
     }
