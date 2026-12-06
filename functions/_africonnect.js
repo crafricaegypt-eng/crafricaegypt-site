@@ -25,3 +25,29 @@ export async function ensureRegSchema(db) {
     created_at TEXT NOT NULL
   )`).run();
 }
+
+// Google Sheet sync. The sheet's Apps Script web app receives rows and adds or updates them by ID.
+// Set SHEET_WEBHOOK_URL and SHEET_TOKEN in Cloudflare Pages > Settings > Variables and secrets.
+export const SHEET_COLS = ["id", "created_at", ...FIELDS.map((f) => f[0])];
+const TRACK = { stronger: "Stronger Clubs", smarter: "Smarter Clubs" };
+export function sheetRow(r) {
+  return SHEET_COLS.map((k) => {
+    const v = r[k] ?? "";
+    if (k === "track") return TRACK[v] || v;
+    if (k === "partner") return v === "have" ? "Has a partner" : "Needs pairing";
+    if (k === "created_at") return new Date(v).toLocaleString("en-GB", { timeZone: "Africa/Cairo" });
+    if (k === "instagram" && v) return "@" + v;
+    return String(v);
+  });
+}
+export async function sendToSheet(env, body) {
+  if (!env.SHEET_WEBHOOK_URL || !env.SHEET_TOKEN) return { ok: false, error: "Google Sheet sync isn't set up yet." };
+  try {
+    const res = await fetch(env.SHEET_WEBHOOK_URL, {
+      method: "POST", headers: { "content-type": "application/json" }, redirect: "follow",
+      body: JSON.stringify({ token: env.SHEET_TOKEN, ...body }),
+    });
+    const d = await res.json().catch(() => ({}));
+    return d.ok ? { ok: true, ...d } : { ok: false, error: d.error || `Google Sheet answered ${res.status}.` };
+  } catch (e) { return { ok: false, error: "Couldn't reach the Google Sheet." }; }
+}

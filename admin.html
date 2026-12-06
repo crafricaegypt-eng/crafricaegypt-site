@@ -157,7 +157,9 @@ input[type=text],textarea{font-size:16px} /* stops iPhone zooming in on focus */
     </form>
 
     <section class="card" id="ac-card">
-      <div class="head-row"><h2>AfriConnect registrations <span class="count" id="ac-count"></span></h2><a class="btn ghost" href="/api/admin/africonnect?format=csv" id="ac-csv">Download spreadsheet</a></div>
+      <div class="head-row"><h2>AfriConnect registrations <span class="count" id="ac-count"></span></h2>
+        <div class="row"><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1eqX0qmjeV8vSYyicjavBB6CnqkBuC1xyC1dbsfCCWOA/edit" target="_blank" rel="noopener">Open Google Sheet</a><button class="btn ghost" type="button" id="ac-sync">Re-sync sheet</button><a class="btn ghost" href="/api/admin/africonnect?format=csv">Download CSV</a></div></div>
+      <div class="msg" id="ac-msg" hidden></div>
       <div class="regs" id="regs"><p class="empty">Loading…</p></div>
     </section>
 
@@ -308,6 +310,12 @@ async function loadRegs() {
       <div class="row actions"><button class="btn danger" data-act="ask">Delete</button></div>
     </details>`).join("");
 }
+$("#ac-sync").addEventListener("click", async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = "Syncing…";
+  try { const d = await api("/api/admin/africonnect/sync", { method: "POST" }); msg($("#ac-msg"), `Google Sheet updated with ${d.count} registration${d.count === 1 ? "" : "s"}.`, "ok"); }
+  catch (err) { msg($("#ac-msg"), err.message, "err"); }
+  b.disabled = false; b.textContent = "Re-sync sheet";
+});
 $("#regs").addEventListener("click", async (e) => {
   const act = e.target.dataset.act; if (!act) return;
   const el = e.target.closest(".reg"); const id = Number(el.dataset.id); const r = regs.find((x) => x.id === id);
