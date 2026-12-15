@@ -15,7 +15,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     v[k] = s;
   }
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email.test(v.rep_email) || !email.test(v.pres_email)) return json({ error: "Please check the email addresses." }, 400);
+  if (!email.test(v.rep_email) || !email.test(v.pres_email) || (v.club_email && !email.test(v.club_email))) return json({ error: "Please check the email addresses." }, 400);
   if (!["stronger", "smarter"].includes(v.track)) return json({ error: "Choose a track." }, 400);
   if (!(+v.members >= 1)) return json({ error: "Enter your number of active members." }, 400);
   if (d.ok_president !== "on" || d.ok_privacy !== "on") return json({ error: "Please tick both confirmations." }, 400);

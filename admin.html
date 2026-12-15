@@ -297,7 +297,7 @@ $("#posts").addEventListener("click", async (e) => {
 
 /* ---------- AfriConnect registrations ---------- */
 let regs = [];
-const L = {club:"Club",country:"Country",district:"District",city:"City",members:"Active members",instagram:"Instagram",rep_name:"Representative",rep_role:"Role",rep_email:"Rep email",rep_phone:"WhatsApp",pres_name:"President",pres_email:"President email",focus:"Focus area",challenge:"Challenge",baseline:"Baseline",partner_club:"Partner club",partner_country:"Partner country"};
+const L = {club:"Club",country:"Country",district:"District",city:"City",members:"Active members",instagram:"Instagram",club_email:"Club email",rep_name:"Representative",rep_role:"Role",rep_email:"Rep email",rep_phone:"WhatsApp",pres_name:"President",pres_email:"President email",focus:"Focus area",challenge:"Challenge",baseline:"Baseline",partner_club:"Partner club",partner_country:"Partner country"};
 async function loadRegs() {
   try { regs = (await api("/api/admin/africonnect")).registrations; } catch (e) { $("#regs").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
   $("#ac-count").textContent = regs.length ? `· ${regs.length}` : "";
@@ -306,7 +306,7 @@ async function loadRegs() {
     <details class="reg" data-id="${r.id}">
       <summary><b>${esc(r.club)}</b><span class="tag ${r.track === "smarter" ? "s" : ""}">${r.track === "smarter" ? "Smarter Clubs" : "Stronger Clubs"}</span>
         <span class="meta">${esc(r.country)} · D${esc(r.district)} · ${fmtDate(r.created_at)}${r.partner === "have" ? " · has a partner" : " · needs pairing"}</span></summary>
-      <dl>${Object.entries(L).filter(([k]) => r[k]).map(([k, l]) => `<dt>${l}</dt><dd>${k.endsWith("email") ? `<a href="mailto:${esc(r[k])}">${esc(r[k])}</a>` : k === "instagram" ? `<a href="https://instagram.com/${esc(r[k])}" target="_blank" rel="noopener">@${esc(r[k])}</a>` : esc(r[k])}</dd>`).join("")}</dl>
+      <dl>${Object.entries(L).filter(([k]) => r[k]).map(([k, l]) => `<dt>${l}</dt><dd>${/email$/.test(k) ? `<a href="mailto:${esc(r[k])}">${esc(r[k])}</a>` : k === "instagram" ? `<a href="https://instagram.com/${esc(r[k])}" target="_blank" rel="noopener">@${esc(r[k])}</a>` : esc(r[k])}</dd>`).join("")}</dl>
       <div class="row actions"><button class="btn danger" data-act="ask">Delete</button></div>
     </details>`).join("");
 }
