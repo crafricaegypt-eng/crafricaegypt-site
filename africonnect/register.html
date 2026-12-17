@@ -558,6 +558,10 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 .ac-form .ticks{padding:0}
 .ac-form .fs-end .submit{padding:0;border-top:1px solid var(--line);padding-top:20px}
 .tick.bad-t .bx{border-color:#e98a7a;box-shadow:0 0 0 4px rgba(233,138,122,.15)}
+
+.ac-deadline{font-size:.9rem;color:var(--mist);background:rgba(227,178,107,.1);border:1px solid rgba(227,178,107,.3);border-radius:14px;padding:12px 16px}
+.ac-deadline b{color:var(--gold);font-weight:700;margin-right:6px}
+.start-btn.ac-closed{opacity:.7}
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -612,6 +616,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
       <span class="eyebrow">AfriConnect · 2026/27</span>
       <h1 class="h2">Register <span class="scr gt">your club</span></h1>
       <p>One form per club, filled in by the club's AfriConnect representative. We'll confirm by email and send your pairing details.</p>
+      <p class="ac-deadline" data-ac-deadline><b>Registration closes</b> 18 December, 1:00 am (Cairo time)</p>
       <p class="ac-rules-t">The rules</p>
       <ul class="ac-rules">
         <li>Choose one track.</li>
@@ -701,6 +706,13 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
       </div>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     </form>
+
+    <div class="ac-done card tex" id="ac-closed" hidden>
+      <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <h3>Registration is <span class="scr gt">closed</span>.</h3>
+      <p>AfriConnect registration closed on 18 December at 1:00 am (Cairo time). Thank you to every club that signed up. Pairings and next steps will be shared with registered clubs.</p>
+      <a class="textlink" href="https://www.instagram.com/cregypt_africamdio/" target="_blank" rel="noopener">Follow @cregypt_africamdio for updates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
 
     <div class="ac-done card tex" id="ac-done" hidden>
       <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
@@ -799,6 +811,18 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false)
   const isPhoto=t=>t&&(t.tagName==='IMG'||t.closest&&t.closest('.arch,.member .ph,.cov,.strip,.lb,.ring,.av,.media,.upd'));
   document.addEventListener('contextmenu',e=>{if(isPhoto(e.target))e.preventDefault();});
   document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+})();
+/* ---------- AfriConnect registration deadline: 18 Dec 2026, 1:00 am Cairo ---------- */
+(function(){
+  const CLOSE=Date.parse("2026-12-17T23:00:00Z");
+  function close(){
+    document.querySelectorAll("[data-ac-status]").forEach(e=>e.textContent="Registration closed");
+    document.querySelectorAll("[data-ac-reg]").forEach(a=>{a.setAttribute("href","/africonnect");const t=a.querySelector(".text");if(t)t.textContent="Registration closed";a.classList.add("ac-closed");});
+    const f=document.getElementById("ac-form"),c=document.getElementById("ac-closed"),done=document.getElementById("ac-done");
+    if(f&&c&&(!done||done.hidden)){f.hidden=true;c.hidden=false;}
+    document.querySelectorAll("[data-ac-deadline]").forEach(e=>e.hidden=true);
+  }
+  if(Date.now()>=CLOSE)close();else setTimeout(close,Math.min(CLOSE-Date.now(),2147483000));
 })();
 </script>
 

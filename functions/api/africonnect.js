@@ -1,9 +1,10 @@
 import { json } from "../_lib.js";
-import { ensureRegSchema, FIELDS, sheetRow, sendToSheet } from "../_africonnect.js";
+import { ensureRegSchema, FIELDS, sheetRow, sendToSheet, CLOSES_AT } from "../_africonnect.js";
 
 // Public AfriConnect registration.
 // On *.pages.dev preview links nothing is saved, so test submissions never reach the real list.
 export async function onRequestPost({ request, env, waitUntil }) {
+  if (Date.now() >= CLOSES_AT) return json({ error: "AfriConnect registration closed on 18 December at 1:00 am (Cairo time)." }, 403);
   let d;
   try { d = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
   if (d.website) return json({ ok: true }); // honeypot: bots fill the hidden field

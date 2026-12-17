@@ -1,3 +1,6 @@
+// Registration closes 18 Dec 2026, 1:00 am Cairo time (UTC+2).
+export const CLOSES_AT = Date.parse("2026-12-17T23:00:00Z");
+
 // AfriConnect registrations: fields and table.
 // [name, max length, required]
 export const FIELDS = [
