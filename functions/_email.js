@@ -1,5 +1,5 @@
-// AfriConnect emails, sent through Brevo (https://www.brevo.com).
-// Needs BREVO_API_KEY (secret) in Cloudflare Pages; MAIL_FROM is optional.
+// AfriConnect emails, sent through Resend (https://resend.com).
+// Needs RESEND_API_KEY (secret) in Cloudflare Pages; MAIL_FROM is optional.
 const STEPS = ["Registered", "Teamed up", "In progress", "Report", "Review", "Results"];
 const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -74,17 +74,28 @@ export const SAMPLE = {
 };
 
 export async function sendEmail(env, { to, subject, html, text, replyTo }) {
-  if (!env.BREVO_API_KEY) return { ok: false, error: "Email sending isn't set up yet (BREVO_API_KEY is missing)." };
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify({
-      sender: { name: "CR Africa Egypt", email: env.MAIL_FROM || "africonnect@crafricaegypt.org" },
-      to: to.map((email) => ({ email })),
-      replyTo: replyTo ? { email: replyTo } : undefined,
-      subject, htmlContent: html, textContent: text,
-    }),
-  });
-  const d = await res.json().catch(() => ({}));
-  return res.ok ? { ok: true, id: d.messageId } : { ok: false, error: d.message || `Brevo answered ${res.status}.` };
+  const from = `CR Africa Egypt <${env.MAIL_FROM || "africonnect@crafricaegypt.org"}>`;
+  if (env.RESEND_API_KEY) {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ from, to, subject, html, text, reply_to: replyTo || undefined }),
+    });
+    const d = await res.json().catch(() => ({}));
+    return res.ok ? { ok: true, id: d.id } : { ok: false, error: d.message || `Resend answered ${res.status}.` };
+  }
+  if (env.BREVO_API_KEY) {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        sender: { name: "CR Africa Egypt", email: env.MAIL_FROM || "africonnect@crafricaegypt.org" },
+        to: to.map((email) => ({ email })), replyTo: replyTo ? { email: replyTo } : undefined,
+        subject, htmlContent: html, textContent: text,
+      }),
+    });
+    const d = await res.json().catch(() => ({}));
+    return res.ok ? { ok: true, id: d.messageId } : { ok: false, error: d.message || `Brevo answered ${res.status}.` };
+  }
+  return { ok: false, error: "Email sending isn't set up yet (RESEND_API_KEY is missing)." };
 }
