@@ -1,5 +1,6 @@
 import { requireAdmin, json } from "../../../../_lib.js";
-import { ensurePortalSchema, teamClubs, addEvent, notifyTeam, stepName } from "../../../../_portal.js";
+import { ensurePortalSchema, teamClubs, addEvent, notifyTeam, stepName, contacts, FILE_KINDS } from "../../../../_portal.js";
+import { STEPS } from "../../../../_email.js";
 
 // Change a team's status / note / due date, add or remove clubs, and optionally email everyone in it.
 export async function onRequestPatch({ request, env, params }) {
@@ -53,4 +54,27 @@ export async function onRequestDelete({ request, env, params }) {
     db.prepare("DELETE FROM ac_teams WHERE id = ?").bind(id),
   ]);
   return json({ ok: true });
+}
+
+// One team, with its clubs, files and full history.
+export async function onRequestGet({ request, env, params }) {
+  const { error } = await requireAdmin(request, env);
+  if (error) return error;
+  const db = env.DB;
+  await ensurePortalSchema(db);
+  const id = Number(params.id);
+  const team = await db.prepare("SELECT * FROM ac_teams WHERE id = ?").bind(id).first();
+  if (!team) return json({ error: "This team no longer exists." }, 404);
+  const regs = await teamClubs(db, id);
+  const ids = regs.map((r) => r.id);
+  const marks = ids.map(() => "?").join(",");
+  const files = ids.length ? (await db.prepare(`SELECT id, reg_id, kind, name, mime, size, status, admin_note, uploaded_by, created_at, reviewed_at, reviewed_by FROM ac_files WHERE reg_id IN (${marks}) ORDER BY id DESC`).bind(...ids).all()).results : [];
+  const events = (await db.prepare(`SELECT id, team_id, reg_id, text, by, created_at FROM ac_events WHERE team_id = ? ${ids.length ? `OR reg_id IN (${marks})` : ""} ORDER BY id DESC`).bind(id, ...ids).all()).results;
+  const { results: free } = await db.prepare("SELECT id, club, country, is_test FROM africonnect WHERE team_id IS NULL ORDER BY club").all();
+  return json({
+    team, steps: STEPS, kinds: FILE_KINDS, files, events, free,
+    clubs: regs.map((r) => ({ id: r.id, club: r.club, country: r.country, district: r.district, city: r.city, members: r.members, track: r.track, focus: r.focus,
+      challenge: r.challenge, baseline: r.baseline, rep_name: r.rep_name, rep_role: r.rep_role, rep_email: r.rep_email, rep_phone: r.rep_phone,
+      pres_name: r.pres_name, pres_email: r.pres_email, club_email: r.club_email, instagram: r.instagram, is_test: !!r.is_test, contacts: contacts(r) })),
+  });
 }

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#13302b">
+<title>Team · Admin · CR Africa Egypt</title>
+<link rel="icon" type="image/png" href="/img/favicon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#13302b;--ink-2:#183a34;--ink-3:#21483f;--line:rgba(255,255,255,.1);
+  --teal:#01afae;--gold:#e3b26b;--mist:#c4d9d2;--mute:#8eaea5;--danger:#ff8a80;
+  --grad:linear-gradient(120deg,#0bb0aa 0%,#5fb197 45%,#9db382 70%,#e3b26b 100%);
+  --f-sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-script:"Playfair Display",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:#fff;font-family:var(--f-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img{display:block;max-width:100%;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:960px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(19,48,43,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.top img{height:40px;width:auto}
+.top-actions{display:flex;gap:10px;align-items:center}
+main{padding-block:40px 80px;display:grid;gap:28px}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h1 .scr{font-family:var(--f-script);font-style:italic;font-weight:400}
+
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,28px);display:grid;gap:18px}
+.card h2{font-size:1.2rem;font-weight:600}
+label{display:grid;gap:6px;font-weight:500;font-size:.9rem}
+label small{color:var(--mute);font-weight:400}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;color:#fff;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+
+.btn{font:600 .92rem var(--f-sans);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;color:var(--ink);background:var(--grad);display:inline-flex;align-items:center;gap:8px}
+.btn:disabled{opacity:.55;cursor:progress}
+.btn.ghost{background:transparent;color:var(--mist);border:1px solid var(--line)}
+.btn.ghost:hover{color:#fff;border-color:var(--mist)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid rgba(255,138,128,.4)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.drop{border:1.5px dashed rgba(255,255,255,.25);border-radius:16px;padding:22px;text-align:center;color:var(--mist);cursor:pointer;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--teal);background:rgba(1,175,174,.06)}
+.drop b{color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--ink)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(19,48,43,.85);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.thumb .n{position:absolute;left:6px;bottom:6px;font-size:.7rem;font-weight:600;background:rgba(19,48,43,.85);padding:1px 7px;border-radius:999px}
+
+.msg{font-size:.9rem;padding:10px 14px;border-radius:12px}
+.msg.err{background:rgba(255,138,128,.12);color:var(--danger)}
+.msg.ok{background:rgba(1,175,174,.14);color:#9ff0ec}
+
+.posts{display:grid;gap:14px}
+.post{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px;border-radius:16px;background:var(--ink);border:1px solid var(--line)}
+.post .cover{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--ink-3)}
+.post .cover img{width:100%;height:100%;object-fit:cover}
+.post .cover.none{display:grid;place-items:center;color:var(--mute);font-size:.75rem}
+.post h3{font-size:1.02rem;font-weight:600}
+.post .meta{font-size:.78rem;color:var(--mute)}
+.post p.d{color:var(--mist);font-size:.88rem;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post .row{margin-top:8px}
+.post .edit{display:grid;gap:10px;grid-column:1/-1}
+.empty{color:var(--mute);text-align:center;padding:20px}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem;color:var(--danger)}
+@media (max-width:520px){.post{grid-template-columns:1fr}.post .cover{aspect-ratio:16/9}.post .cover.none{display:none}}
+/* phones */
+.btn{white-space:nowrap;text-decoration:none}
+input[type=text],textarea{font-size:16px} /* stops iPhone zooming in on focus */
+@media (max-width:560px){
+  .top-in{min-height:60px;gap:10px}
+  .top img{height:32px}
+  .top-actions{gap:6px}
+  .top .btn{padding:8px 12px;font-size:.8rem}
+  main{padding-block:24px 56px;gap:20px}
+  .card{padding:16px;border-radius:16px;gap:16px}
+  .post{padding:12px;gap:12px}
+  #post-form .row .btn{width:100%;justify-content:center;padding:14px 20px}
+  .post .row .btn{flex:1;justify-content:center}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .drop{padding:18px 12px}
+}
+
+.who{font-size:.82rem;color:var(--mist)}
+.who b{color:#fff;font-weight:600}
+.by{font-size:.8rem;color:var(--gold);font-weight:500}
+@media (max-width:560px){.who{display:none}}
+.regs{display:grid;gap:10px}
+.reg{border:1px solid var(--line);border-radius:14px;background:var(--ink)}
+.reg summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px}
+.reg summary::-webkit-details-marker{display:none}
+.reg summary b{font-weight:600}
+.reg summary .meta{font-size:.78rem;color:var(--mute)}
+.reg .tag{grid-row:1/3;grid-column:2;align-self:center;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(1,175,174,.16);color:#9ff0ec}
+.reg .tag.s{background:rgba(227,178,107,.16);color:var(--gold)}
+.reg dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;padding:4px 16px 16px;font-size:.88rem}
+.reg dt{color:var(--mute)}
+.reg dd{margin:0;color:var(--mist);white-space:pre-line;overflow-wrap:anywhere}
+.reg .row{padding:0 16px 16px}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.count{font-size:.8rem;color:var(--mute);font-weight:500}
+@media (max-width:560px){.reg dl{grid-template-columns:1fr;gap:2px}.reg dd{margin-bottom:8px}}
+
+/* club portal tools */
+.pt-sub{display:grid;gap:12px;padding-top:6px;border-top:1px solid var(--line)}
+.pt-sub h3{font-size:1rem;font-weight:600;margin:0}
+.hint{color:var(--mute);font-size:.86rem}
+.ann{display:grid;gap:10px;background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ann b{color:#fff}
+input[type=email],input.in,select.in{font:inherit;color:#fff;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-width:0}
+select.in option{background:var(--ink-2)}
+.pick-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pick-col{display:grid;gap:8px;align-content:start}
+.pick-col h4{margin:0;font-size:.8rem;font-weight:600;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.pk{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:400}
+.pk:has(input:checked){border-color:var(--teal);background:rgba(1,175,174,.08)}
+.pk input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--teal);grid-row:1/3}
+.pk b{font-weight:600;font-size:.92rem}
+.pk span{font-size:.78rem;color:var(--mute)}
+.bar{position:sticky;bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--ink-3);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.chk{display:flex;gap:8px;align-items:center;font-size:.86rem;font-weight:400;color:var(--mist)}
+.chk input{accent-color:var(--teal);width:17px;height:17px}
+.teams{display:grid;gap:12px}
+.team{border:1px solid var(--line);border-radius:14px;background:var(--ink);padding:14px 16px;display:grid;gap:12px}
+.team-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.team-h b{font-size:1.05rem}
+.st{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(227,178,107,.16);color:var(--gold)}
+.st.t{background:rgba(1,175,174,.16);color:#9ff0ec}
+.members{display:flex;flex-wrap:wrap;gap:6px}
+.members span{display:inline-flex;gap:6px;align-items:center;font-size:.82rem;background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
+.members button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:1rem;line-height:1;padding:0 4px}
+.members button:hover{color:var(--danger)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tgrid label{font-size:.8rem}
+.tgrid .full{grid-column:1/-1}
+.team textarea{min-height:80px}
+.files{display:grid;gap:8px}
+.fl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fl a{color:#fff;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.fl a:hover{color:var(--teal)}
+.fl .meta{font-size:.78rem;color:var(--mute)}
+.fl .row{grid-column:1/-1}
+.fl .btn{padding:7px 14px;font-size:.8rem}
+.fst{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mist)}
+.fst.approved{background:rgba(1,175,174,.16);color:#9ff0ec}.fst.changes{background:rgba(227,178,107,.16);color:var(--gold)}
+.testtag{font-size:.7rem;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.pick-cols,.tgrid{grid-template-columns:1fr}}
+
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--mist);text-decoration:none;font-weight:600;font-size:.9rem}
+.back:hover{color:#fff}
+.th{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.th h1{margin-top:6px}
+.cl{display:grid;gap:10px}
+.cl details{border:1px solid var(--line);border-radius:14px;background:var(--ink)}
+.cl summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.cl summary::-webkit-details-marker{display:none}
+.cl summary b{font-weight:600}
+.cl summary span{color:var(--mute);font-size:.84rem}
+.cl dl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0;padding:0 16px 14px;font-size:.88rem}
+.cl dt{color:var(--mute)}.cl dd{margin:0;color:var(--mist);white-space:pre-line;overflow-wrap:anywhere}
+.filter{display:flex;flex-wrap:wrap;gap:6px}
+.filter button{font:600 .8rem var(--f-sans);border:1px solid var(--line);background:transparent;color:var(--mist);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filter button.on{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{position:relative;padding:0 0 18px 26px;color:var(--mist);font-size:.92rem;white-space:pre-line}
+.hist li::before{content:"";position:absolute;left:5px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.hist li.f::before{background:var(--gold)}
+.hist li::after{content:"";position:absolute;left:9px;top:21px;bottom:0;width:2px;background:rgba(255,255,255,.08)}
+.hist li:last-child::after{display:none}
+.hist small{display:block;color:var(--mute);font-size:.76rem;margin-top:2px}
+.hist .day{padding-left:0;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-bottom:10px}
+.hist .day::before,.hist .day::after{display:none}
+@media (max-width:560px){.cl dl{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" aria-label="Back to the website"><img src="/img/logo.webp" alt="Rotaract District 2451 and Rotaract Africa" width="485" height="120"></a>
+    <div class="top-actions">
+      <a class="btn ghost" href="/#updates">View site</a>
+      <span class="who" id="who" hidden></span>
+      <a class="btn ghost" id="logout" href="/cdn-cgi/access/logout" hidden>Sign out</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="setup-view" class="card" hidden>
+    <h2 id="setup-title">This page isn't available</h2>
+    <p style="color:var(--mist)" id="setup-msg"></p>
+    <div class="row"><a class="btn ghost" href="/admin">Back to admin</a></div>
+  </section>
+  <section id="app-view" hidden style="display:grid;gap:22px">
+    <div><a class="back" href="/admin#pt-card">← All teams</a>
+      <div class="th"><div><span class="eyebrow">AfriConnect team</span><h1 id="t-name"></h1></div><span class="st" id="t-step"></span></div>
+      <p class="hint" id="t-sub"></p></div>
+    <div class="msg" id="pt-msg" hidden></div>
+
+    <section class="card">
+      <h2>Update the team</h2>
+      <div class="team" id="edit" style="border:0;padding:0;background:none"></div>
+    </section>
+
+    <section class="card">
+      <h2>Clubs <span class="count" id="c-count"></span></h2>
+      <div class="cl" id="clubs"></div>
+    </section>
+
+    <section class="card">
+      <div class="head-row"><h2>Files <span class="count" id="f-count"></span></h2></div>
+      <div class="files" id="ptfiles"></div>
+    </section>
+
+    <section class="card">
+      <div class="head-row"><h2>History <span class="count" id="h-count"></span></h2><div class="filter" id="filter"></div></div>
+      <ol class="hist" id="hist"></ol>
+    </section>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" });
+const fmtTime = (iso) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" });
+const size = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+function msg(el, text, kind){ el.textContent = text; el.className = "msg " + kind; el.hidden = !text; if (text) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+async function api(path, opts = {}) {
+  const res = await fetch(path, { credentials: "same-origin", redirect: "manual", ...opts });
+  if (res.type === "opaqueredirect" || res.status === 0) throw Object.assign(new Error("Your sign-in expired. Reload the page to sign in again."), { status: 401 });
+  let data = {}; try { data = await res.json(); } catch {}
+  if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong. Try again."), { status: res.status });
+  return data;
+}
+const ID = Number(new URLSearchParams(location.search).get("id"));
+const TR = { stronger: "Stronger Clubs", smarter: "Smarter Clubs" };
+let T = null, filter = "all";
+const mailNote = (m) => !m ? " No email sent." : m.ok ? ` Email sent to ${m.sent} address${m.sent === 1 ? "" : "es"}.` : ` But the email failed: ${m.error}`;
+
+async function load() {
+  try {
+    const me = await api("/api/admin/me");
+    $("#who").innerHTML = `Signed in as <b>${esc(me.name)}</b>`; $("#who").hidden = $("#logout").hidden = false;
+    T = await api("/api/admin/portal/teams/" + ID);
+  } catch (e) {
+    $("#setup-view").hidden = false; $("#app-view").hidden = true;
+    $("#setup-title").textContent = e.status === 403 ? "This email can't manage the website" : e.status === 404 ? "Team not found" : "This page isn't available";
+    $("#setup-msg").textContent = e.status === 404 ? "It may have been broken up. Go back to the admin page to see all teams." : e.message; return;
+  }
+  $("#setup-view").hidden = true; $("#app-view").hidden = false; render();
+}
+function render() {
+  const t = T.team, cs = T.clubs, test = cs.length && cs.every((c) => c.is_test), em = new Set(cs.flatMap((c) => c.contacts)).size;
+  document.title = `${t.name ? "Team " + t.name : "Team"} · Admin · CR Africa Egypt`;
+  $("#t-name").innerHTML = t.name ? `Team <span class="scr">${esc(t.name)}</span>` : `No team name <span class="scr">yet</span>`;
+  $("#t-step").textContent = `${t.step}. ${T.steps[t.step - 1]}`; $("#t-step").className = "st" + (t.step >= 3 ? " t" : "");
+  $("#t-sub").textContent = `${cs.map((c) => c.club).join(" · ")}${test ? " · test team" : ""} · created ${fmtDate(t.created_at)}`;
+  // edit
+  $("#edit").innerHTML = `
+    <div class="tgrid">
+      <label>Status<select class="in" data-f="step">${T.steps.map((s, i) => i ? `<option value="${i + 1}" ${t.step === i + 1 ? "selected" : ""}>${i + 1}. ${esc(s)}</option>` : "").join("")}</select></label>
+      <label>Next due<input class="in" data-f="next_due" value="${esc(t.next_due)}" placeholder="e.g. Report + proof"></label>
+      <label>Due date<input class="in" data-f="next_date" value="${esc(t.next_date)}" placeholder="e.g. 31 Jan"></label>
+      <label class="full">Note to the team <small>Shown on their dashboards and in the email.</small><textarea data-f="note" maxlength="1500">${esc(t.note)}</textarea></label>
+      <label>Team name <small>(clubs usually pick it)</small><input class="in" data-f="name" value="${esc(t.name)}" maxlength="40"></label>
+      <label>Add a club<select class="in" data-f="add"><option value="">—</option>${T.free.filter((c) => !!c.is_test === !!test).map((c) => `<option value="${c.id}">${esc(c.club)} · ${esc(c.country)}</option>`).join("")}</select></label>
+    </div>
+    <div class="row"><label class="chk"><input type="checkbox" data-f="notify" checked> Email everyone on this team (${em} emails)</label></div>
+    <div class="row"><button class="btn" type="button" data-act="save">Save and notify</button><button class="btn danger" type="button" data-act="ask">Break up team</button>
+      <span class="hint">${t.updated_at ? "Last change " + fmtDate(t.updated_at) + (t.updated_by ? " by " + esc(t.updated_by) : "") : ""}</span></div>
+    <div class="confirm" hidden>Break up this team? Its clubs go back to "no team yet" and its history is removed. <button class="btn danger" type="button" data-act="del">Yes, break up</button><button class="btn ghost" type="button" data-act="no">Cancel</button></div>`;
+  // clubs
+  $("#c-count").textContent = "· " + cs.length;
+  const F = [["country","Country"],["district","District"],["city","City"],["members","Active members"],["track","Track"],["focus","Focus area"],["challenge","Challenge"],["baseline","Baseline"],["rep_name","Representative"],["rep_role","Role"],["rep_email","Rep email"],["rep_phone","WhatsApp"],["pres_name","President"],["pres_email","President email"],["club_email","Club email"],["instagram","Instagram"]];
+  $("#clubs").innerHTML = cs.map((c) => `<details><summary><b>${esc(c.club)}</b><span>${esc(c.country)} · ${T.files.filter((f) => f.reg_id === c.id).length} files · <button class="btn ghost" style="padding:4px 10px;font-size:.75rem" data-rm="${c.id}">Remove from team</button></span></summary>
+    <dl>${F.filter(([k]) => c[k]).map(([k, l]) => `<dt>${l}</dt><dd>${/email$/.test(k) ? `<a href="mailto:${esc(c[k])}">${esc(c[k])}</a>` : k === "track" ? TR[c[k]] || esc(c[k]) : k === "district" ? "D" + esc(c[k]) : k === "instagram" ? "@" + esc(c[k]) : esc(c[k])}</dd>`).join("")}</dl></details>`).join("");
+  // files
+  const fs = T.files, fresh = fs.filter((x) => x.status === "received").length;
+  $("#f-count").textContent = fs.length ? `· ${fs.length}${fresh ? ` (${fresh} to review)` : ""}` : "";
+  const club = (id) => cs.find((c) => c.id === id) || { club: "Former club" };
+  $("#ptfiles").innerHTML = fs.length ? fs.map((x) => `<div class="fl" data-id="${x.id}">
+    <div><a href="/api/admin/portal/files/${x.id}" target="_blank" rel="noopener">${esc(x.name)}</a><div class="meta">${esc(club(x.reg_id).club)} · ${esc(T.kinds[x.kind] || x.kind)} · ${size(x.size)} · ${fmtDate(x.created_at)}${x.reviewed_by ? ` · reviewed by ${esc(x.reviewed_by)}` : ""}</div>${x.admin_note ? `<div class="meta" style="color:var(--gold)">${esc(x.admin_note)}</div>` : ""}</div>
+    <span class="fst ${x.status}">${x.status === "approved" ? "Approved" : x.status === "changes" ? "Changes asked" : "New"}</span>
+    <div class="row"><button class="btn ghost" data-st="approved">Approve</button><button class="btn ghost" data-st="changes">Ask for changes</button><label class="chk"><input type="checkbox" data-notify checked> Email the club</label><button class="btn danger" data-del>Delete</button></div></div>`).join("")
+    : `<p class="empty">No files from these clubs yet.</p>`;
+  renderHist();
+}
+const KIND = (e) => e.reg_id && !e.team_id ? (/uploaded/.test(e.text) ? "up" : "rev") : "team";
+function renderHist() {
+  const ev = T.events, counts = { all: ev.length, team: ev.filter((e) => KIND(e) === "team").length, up: ev.filter((e) => KIND(e) === "up").length, rev: ev.filter((e) => KIND(e) === "rev").length };
+  $("#h-count").textContent = "· " + ev.length;
+  $("#filter").innerHTML = [["all", "Everything"], ["team", "Status & team"], ["up", "Uploads"], ["rev", "File reviews"]].map(([k, l]) => `<button type="button" data-k="${k}" class="${filter === k ? "on" : ""}">${l} ${counts[k]}</button>`).join("");
+  const list = ev.filter((e) => filter === "all" || KIND(e) === filter);
+  let day = "", out = "";
+  for (const e of list) {
+    const d = fmtDate(e.created_at);
+    if (d !== day) { out += `<li class="day">${d}</li>`; day = d; }
+    out += `<li class="${KIND(e) === "team" ? "" : "f"}">${esc(e.text)}<small>${fmtTime(e.created_at)}${e.by ? " · " + esc(e.by) : ""}</small></li>`;
+  }
+  $("#hist").innerHTML = out || `<li class="day">Nothing here yet</li>`;
+}
+$("#filter").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { filter = b.dataset.k; renderHist(); } });
+$("#edit").addEventListener("change", (e) => { if (e.target.dataset.f === "notify") $('#edit [data-act="save"]').textContent = e.target.checked ? "Save and notify" : "Save without email"; });
+$("#edit").addEventListener("click", async (e) => {
+  const act = e.target.dataset.act; if (!act) return;
+  const f = (k) => $(`#edit [data-f="${k}"]`);
+  if (act === "ask") { $("#edit .confirm").hidden = false; return; }
+  if (act === "no") { $("#edit .confirm").hidden = true; return; }
+  e.target.disabled = true;
+  try {
+    if (act === "del") { await api(`/api/admin/portal/teams/${ID}`, { method: "DELETE" }); location.href = "/admin#pt-card"; return; }
+    const d = await api(`/api/admin/portal/teams/${ID}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      step: Number(f("step").value), next_due: f("next_due").value.trim(), next_date: f("next_date").value.trim(), note: f("note").value.trim(), name: f("name").value.trim(),
+      add: f("add").value ? [Number(f("add").value)] : [], notify: f("notify").checked }) });
+    T = await api("/api/admin/portal/teams/" + ID); render();
+    msg($("#pt-msg"), "Team saved." + mailNote(d.mail), d.mail && !d.mail.ok ? "err" : "ok");
+  } catch (err) { msg($("#pt-msg"), err.message, "err"); e.target.disabled = false; }
+});
+$("#clubs").addEventListener("click", async (e) => {
+  const rm = e.target.dataset.rm; if (!rm) return; e.preventDefault();
+  const c = T.clubs.find((x) => x.id === Number(rm));
+  if (!confirm(`Remove ${c.club} from this team? No email is sent.`)) return;
+  try { await api(`/api/admin/portal/teams/${ID}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ remove: [Number(rm)] }) }); T = await api("/api/admin/portal/teams/" + ID); render(); msg($("#pt-msg"), `${c.club} removed from the team.`, "ok"); }
+  catch (err) { msg($("#pt-msg"), err.message, "err"); }
+});
+$("#ptfiles").addEventListener("click", async (e) => {
+  const box = e.target.closest(".fl"); if (!box || !(e.target.dataset.st || e.target.hasAttribute("data-del"))) return;
+  const id = box.dataset.id;
+  try {
+    let text;
+    if (e.target.hasAttribute("data-del")) { if (!confirm("Delete this file for good? The club won't see it anymore.")) return; await api(`/api/admin/portal/files/${id}`, { method: "DELETE" }); text = "File deleted."; }
+    else {
+      const st = e.target.dataset.st; let note = "";
+      if (st === "changes") { note = prompt("What should the club change? (They'll see this.)", ""); if (note === null) return; }
+      const d = await api(`/api/admin/portal/files/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: st, note, notify: box.querySelector("[data-notify]").checked }) });
+      text = (st === "approved" ? "File approved." : "Changes asked.") + mailNote(d.mail);
+    }
+    T = await api("/api/admin/portal/teams/" + ID); render(); msg($("#pt-msg"), text, "ok");
+  } catch (err) { msg($("#pt-msg"), err.message, "err"); }
+});
+if (!ID) { $("#setup-view").hidden = false; $("#setup-msg").textContent = "No team was chosen."; } else load();
+</script>
+</body>
+</html>

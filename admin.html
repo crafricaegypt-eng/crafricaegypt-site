@@ -462,7 +462,7 @@ function renderTeams() {
   $("#teams").innerHTML = P.teams.map((t) => {
     const cs = t.clubs.map(club).filter(Boolean), em = new Set(cs.flatMap((c) => c.contacts)).size, test = cs.length && cs.every((c) => c.is_test);
     return `<div class="team" data-id="${t.id}">
-      <div class="team-h"><b>${t.name ? "Team " + esc(t.name) : "No team name yet"} ${test ? '<span class="testtag">· test</span>' : ""}</b><span class="st ${t.step >= 3 ? "t" : ""}">${esc(P.steps[t.step - 1])}</span></div>
+      <div class="team-h"><b>${t.name ? "Team " + esc(t.name) : "No team name yet"} ${test ? '<span class="testtag">· test</span>' : ""}</b><span class="row"><span class="st ${t.step >= 3 ? "t" : ""}">${esc(P.steps[t.step - 1])}</span><a class="btn ghost" style="padding:6px 14px;font-size:.8rem" href="/admin/team?id=${t.id}">Open team page →</a></span></div>
       <div class="members">${cs.map((c) => `<span>${esc(c.club)} · ${esc(c.country)}<button type="button" data-rm="${c.id}" title="Remove from team" aria-label="Remove ${esc(c.club)}">×</button></span>`).join("")}</div>
       <div class="tgrid">
         <label>Status<select class="in" data-f="step">${P.steps.map((s, i) => i ? `<option value="${i + 1}" ${t.step === i + 1 ? "selected" : ""}>${i + 1}. ${esc(s)}</option>` : "").join("")}</select></label>

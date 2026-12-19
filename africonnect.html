@@ -661,7 +661,11 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
 .pt-team li.you{border-color:rgba(1,175,174,.5)}
 .pt-tname{font-size:1.5rem;font-weight:800;line-height:1.1}
 .pt-tname .scr{font-weight:400}
-.pt-name-form{display:grid!important;grid-template-columns:1fr auto;gap:8px!important;align-items:end}
+.pt-name-form{gap:8px!important}
+.pt-name-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.pt-name-row input{width:100%;min-width:0;font:inherit;font-size:1rem;font-weight:500;color:#fff;background:rgba(19,48,43,.6);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:0 15px;height:52px}
+.pt-name-row input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(1,175,174,.18)}
+.pt-name-row .pt-btn{height:52px;padding:0 22px;font-size:.95rem;border-radius:14px;flex:none}
 @media (max-width:900px){.pt-sign,.pt-grid{grid-template-columns:1fr}.pt-who{justify-items:start}}
 @media (max-width:560px){
   .pt-track{grid-template-columns:repeat(3,1fr);row-gap:14px}
@@ -669,7 +673,7 @@ footer{margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line);padding-
   .pt-file{grid-template-columns:38px 1fr;}
   .pt-file .ic{width:38px;height:38px}
   .pt-file .act{grid-column:2;justify-content:flex-start}
-  .pt-name-form{grid-template-columns:1fr}
+  .pt-name-row input{font-size:16px}
   .pt .f input,.pt .f select{font-size:16px}
 }
 </style>
