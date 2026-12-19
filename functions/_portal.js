@@ -49,6 +49,14 @@ export async function ensurePortalSchema(db) {
     }
     await db.prepare("INSERT INTO ac_meta (key, value) VALUES ('test_clubs', ?)").bind(now).run();
   }
+  // Third test club, added later for Mohamed.
+  const seeded2 = await db.prepare("SELECT value FROM ac_meta WHERE key = 'test_clubs_2'").first();
+  if (!seeded2) {
+    const now = new Date().toISOString();
+    await db.prepare(`INSERT INTO africonnect (club, country, district, rep_name, rep_role, rep_email, pres_name, pres_email, track, focus, challenge, members, partner, is_test, created_at)
+      VALUES ('Demo Club Lagos (test)', 'Nigeria', '9110', 'Mohamed El-Etreby', 'Test', 'mohamedelatreby24@gmail.com', 'Mohamed El-Etreby', 'mohamedelatreby24@gmail.com', 'stronger', 'Member engagement', 'Test club for trying the portal.', '10', 'need', 1, ?)`).bind(now).run();
+    await db.prepare("INSERT INTO ac_meta (key, value) VALUES ('test_clubs_2', ?)").bind(now).run();
+  }
   schemaReady = true;
 }
 
