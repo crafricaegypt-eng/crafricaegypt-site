@@ -18,8 +18,15 @@ export const STEP_HEADLINES = {
   6: ["Your results are", "in"],
 };
 
-const shell = (preheader, inner, test) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>AfriConnect</title></head>
-<body style="margin:0;padding:0;background:#eef2f0">
+// Gmail on iPhone flips colours in dark mode. A background-image keeps the dark green as it is,
+// and the gw/gd wrappers (only active inside Gmail) flip the text colours back.
+const DARK = "background-color:#13302b;background-image:linear-gradient(#13302b,#13302b)";
+const keep = (inner) => `<div class="gw"><div class="gd">${inner}</div></div>`;
+const solid = (c) => `background-color:${c};background-image:linear-gradient(${c},${c})`;
+
+const shell = (preheader, inner, test) => `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>AfriConnect</title>
+<style>u + .body .gw{background:#000;mix-blend-mode:screen}u + .body .gd{background:#000;mix-blend-mode:difference}</style></head>
+<body class="body" style="margin:0;padding:0;background:#eef2f0">
 <div style="display:none;max-height:0;overflow:hidden">${e(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eef2f0"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
@@ -29,10 +36,10 @@ ${inner}
 
 const top = (eyebrow) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
    <td><img src="${SITE}/img/email-logo.png" width="150" alt="Rotaract District 2451" style="display:block;width:150px;height:auto;border:0"></td>
-   <td align="right" style="font:700 10px/1 ${FONT};letter-spacing:.22em;color:#e3b26b">AFRICONNECT</td></tr></table>
-  <div style="font:600 11px/1 ${FONT};letter-spacing:.2em;color:#01afae;padding-top:40px">${e(eyebrow)}</div>`;
+   <td align="right">${keep(`<div style="font:700 10px/1 ${FONT};letter-spacing:.22em;color:#e3b26b">AFRICONNECT</div>`)}</td></tr></table>
+  <div style="padding-top:40px">${keep(`<div style="font:600 11px/1 ${FONT};letter-spacing:.2em;color:#01afae">${e(eyebrow)}</div>`)}</div>`;
 
-const button = (url, label) => `<a href="${e(url)}" style="display:block;background:#01afae;color:#ffffff;text-decoration:none;font:700 16px/1 ${FONT};padding:18px 24px;border-radius:12px">${e(label)} &rarr;</a>`;
+const button = (url, label) => `<a href="${e(url)}" style="display:block;${solid("#01afae")};color:#ffffff;text-decoration:none;border-radius:12px">${keep(`<div style="font:700 16px/1 ${FONT};color:#ffffff;padding:18px 24px;border-radius:12px">${e(label)} &rarr;</div>`)}</a>`;
 
 // Status email (design A, "Poster").
 // d: { greet, step 1-6, headline, headlineEm, lead?, eyebrow?, clubs: [[name, country]], clubsTitle?, note?, signedBy?,
@@ -43,16 +50,16 @@ export function statusEmail(d) {
     const n = i + 1, done = n < step, cur = n === step;
     const bar = done ? "#01afae" : cur ? "#e3b26b" : "#2c4a44";
     const col = done ? "#9fd9d4" : cur ? "#f4d9a8" : "#6f8a84";
-    return `<td width="16.66%" valign="top" style="padding:0 2px"><div style="height:6px;line-height:6px;font-size:0;background:${bar};border-radius:3px">&nbsp;</div><div style="font:${cur ? 700 : 500} 10px/1.3 ${FONT};color:${col};padding-top:8px;letter-spacing:.02em">${s}</div></td>`;
+    return `<td width="16.66%" valign="top" style="padding:0 2px"><div style="height:6px;line-height:6px;font-size:0;${solid(bar)};border-radius:3px">&nbsp;</div><div style="padding-top:8px">${keep(`<div style="font:${cur ? 700 : 500} 10px/1.3 ${FONT};color:${col};letter-spacing:.02em">${s}</div>`)}</div></td>`;
   }).join("");
   const clubs = (d.clubs || []).map(([c, k]) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e7ecea;font:600 14px/1.4 ${FONT};color:#13302b">${e(c)}</td><td align="right" style="padding:10px 0;border-bottom:1px solid #e7ecea;font:500 13px/1.4 ${FONT};color:#6a7d78">${e(k)}</td></tr>`).join("");
   const ctaUrl = d.ctaUrl || PORTAL, ctaLabel = d.ctaLabel || "Open your club dashboard";
   const lead = d.lead || "we've moved your team forward.";
   const inner = `
- <tr><td bgcolor="#13302b" style="background:#13302b;border-radius:18px 18px 0 0;padding:26px 32px 0">
+ <tr><td bgcolor="#13302b" style="${DARK};border-radius:18px 18px 0 0;padding:26px 32px 0">
   ${top(d.eyebrow || `STATUS UPDATE · STEP ${step} OF 6`)}
-  <div style="font:700 34px/1.12 ${FONT};color:#ffffff;padding-top:12px">${e(d.headline)}<br><span style="font:italic 400 40px/1.1 ${SERIF};color:#e3b26b">${e(d.headlineEm)}.</span></div>
-  <div style="font:400 15px/1.6 ${FONT};color:#b9cbc6;padding-top:14px">Hi <b style="color:#fff">${e(d.greet)}</b>, ${e(lead)}</div>
+  <div style="padding-top:12px">${keep(`<div style="font:700 34px/1.12 ${FONT};color:#ffffff">${e(d.headline)}<br><span style="font:italic 400 40px/1.1 ${SERIF};color:#e3b26b">${e(d.headlineEm)}.</span></div>`)}</div>
+  <div style="padding-top:14px">${keep(`<div style="font:400 15px/1.6 ${FONT};color:#b9cbc6">Hi <b style="color:#ffffff">${e(d.greet)}</b>, ${e(lead)}</div>`)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:30px"><tr>${seg}</tr></table>
   <div style="height:28px;line-height:28px;font-size:0">&nbsp;</div>
  </td></tr>
@@ -85,9 +92,9 @@ export function statusEmail(d) {
 // Sign-in code email.
 export function codeEmail(code, club) {
   const inner = `
- <tr><td bgcolor="#13302b" style="background:#13302b;border-radius:18px 18px 0 0;padding:26px 32px 30px">
+ <tr><td bgcolor="#13302b" style="${DARK};border-radius:18px 18px 0 0;padding:26px 32px 30px">
   ${top("CLUB PORTAL · SIGN-IN CODE")}
-  <div style="font:700 30px/1.15 ${FONT};color:#ffffff;padding-top:12px">Your sign-in <span style="font:italic 400 36px/1.1 ${SERIF};color:#e3b26b">code.</span></div>
+  <div style="padding-top:12px">${keep(`<div style="font:700 30px/1.15 ${FONT};color:#ffffff">Your sign-in <span style="font:italic 400 36px/1.1 ${SERIF};color:#e3b26b">code.</span></div>`)}</div>
  </td></tr>
  <tr><td bgcolor="#ffffff" align="center" style="background:#ffffff;padding:34px 32px 10px">
   <div style="font:700 44px/1 'Courier New',monospace;letter-spacing:.3em;color:#13302b">${e(code)}</div>
