@@ -156,6 +156,16 @@ input[type=text],textarea{font-size:16px} /* stops iPhone zooming in on focus */
       <div class="row"><button class="btn" type="submit" id="post-btn">Publish update</button></div>
     </form>
 
+    <section class="card" id="mail-card">
+      <h2>Test the club email</h2>
+      <p style="margin:0 0 12px;color:var(--mute);font-size:.9rem">Sends the AfriConnect status email, with sample team details, through Brevo.</p>
+      <form id="mail-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <input id="mail-to" type="email" value="youssef.aziz@aol.com" aria-label="Send the test to" style="flex:1 1 240px">
+        <button class="btn" type="submit" id="mail-btn">Send test email</button>
+      </form>
+      <div class="msg" id="mail-msg" hidden></div>
+    </section>
+
     <section class="card" id="ac-card">
       <div class="head-row"><h2>AfriConnect registrations <span class="count" id="ac-count"></span></h2>
         <div class="row"><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1eqX0qmjeV8vSYyicjavBB6CnqkBuC1xyC1dbsfCCWOA/edit" target="_blank" rel="noopener">Open Google Sheet</a><button class="btn ghost" type="button" id="ac-sync">Re-sync sheet</button><a class="btn ghost" href="/api/admin/africonnect?format=csv">Download CSV</a></div></div>
@@ -323,6 +333,13 @@ $("#regs").addEventListener("click", async (e) => {
   if (act === "ask") actions.innerHTML = `<span class="confirm">Delete ${esc(r.club)}'s registration? This can't be undone.</span><button class="btn danger" data-act="del">Delete</button><button class="btn ghost" data-act="keep">Keep it</button>`;
   else if (act === "keep") actions.innerHTML = `<button class="btn danger" data-act="ask">Delete</button>`;
   else if (act === "del") { e.target.disabled = true; try { await api(`/api/admin/africonnect/${id}`, { method: "DELETE" }); loadRegs(); } catch (err) { actions.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); } }
+});
+
+$("#mail-form").addEventListener("submit", async (e) => {
+  e.preventDefault(); const b = $("#mail-btn"); b.disabled = true; b.textContent = "Sending…";
+  try { await api("/api/admin/test-email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ to: $("#mail-to").value.trim() }) }); msg($("#mail-msg"), `Sent to ${$("#mail-to").value.trim()}. Check the inbox (and spam).`, "ok"); }
+  catch (err) { msg($("#mail-msg"), err.message, "err"); }
+  b.disabled = false; b.textContent = "Send test email";
 });
 
 boot();
