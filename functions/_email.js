@@ -1,79 +1,75 @@
 // AfriConnect emails, sent through Resend (https://resend.com).
 // Needs RESEND_API_KEY (secret) in Cloudflare Pages; MAIL_FROM is optional.
-const STEPS = ["Registered", "Teamed up", "In progress", "Report", "Review", "Results"];
+export const STEPS = ["Registered", "Teamed up", "In progress", "Report", "Review", "Results"];
+export const SITE = "https://crafricaegypt.org";
+export const REPLY_TO = "crafricaegypt@gmail.com";
+const FONT = "'Poppins','Segoe UI',Helvetica,Arial,sans-serif";
+const SERIF = "Georgia,'Times New Roman',serif";
 const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-function tracker(step) {
-  return STEPS.map((label, i) => {
-    const n = i + 1, w = i < 2 ? 16 : 17;
-    if (n < step) return `<td align="center" width="${w}%" style="padding:16px 2px 12px;font-size:11px;color:#4b5d58"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background:#01afae;color:#fff;font-weight:700;margin:0 auto 6px">&#10003;</div>${label}</td>`;
-    if (n === step) return `<td align="center" width="${w}%" style="padding:16px 2px 12px;font-size:11px;color:#13302b;font-weight:700"><div style="width:26px;height:26px;line-height:26px;border-radius:13px;background:#13302b;color:#e3b26b;font-weight:800;margin:0 auto 6px;box-shadow:0 0 0 4px #f1dcb8">${n}</div>${label}</td>`;
-    return `<td align="center" width="${w}%" style="padding:16px 2px 12px;font-size:11px;color:#5d716b"><div style="width:22px;height:22px;line-height:22px;border-radius:13px;border:2px solid #cfdcd7;color:#5d716b;font-weight:700;margin:0 auto 6px">${n}</div>${label}</td>`;
-  }).join("\n");
-}
-
+// d: { team, step (1-6), headline, headlineEm, clubs: [[name, country]], note, signedBy, nextDue, nextDate, ctaUrl?, ctaLabel?, test? }
 export function statusEmail(d) {
-  const html = `<!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AfriConnect status update</title></head>
+  const html = (() => {
+  const seg = STEPS.map((s, i) => {
+    const n = i + 1, done = n < d.step, cur = n === d.step;
+    const bar = done ? "#01afae" : cur ? "#e3b26b" : "#2c4a44";
+    const col = done ? "#9fd9d4" : cur ? "#f4d9a8" : "#6f8a84";
+    return `<td width="16.66%" valign="top" style="padding:0 2px"><div style="height:6px;line-height:6px;font-size:0;background:${bar};border-radius:3px">&nbsp;</div><div style="font:${cur ? 700 : 500} 10px/1.3 ${FONT};color:${col};padding-top:8px;letter-spacing:.02em">${s}</div></td>`;
+  }).join("");
+  const clubs = d.clubs.map(([c, k]) => `<tr><td style="padding:10px 0;border-bottom:1px solid #e7ecea;font:600 14px/1.4 ${FONT};color:#13302b">${e(c)}</td><td align="right" style="padding:10px 0;border-bottom:1px solid #e7ecea;font:500 13px/1.4 ${FONT};color:#6a7d78">${e(k)}</td></tr>`).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>AfriConnect update</title></head>
 <body style="margin:0;padding:0;background:#eef2f0">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f0"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;border-radius:20px;overflow:hidden;font-family:Poppins,'Segoe UI',Helvetica,Arial,sans-serif;color:#13302b">
-
-<tr><td style="background:#5fb197;background-image:linear-gradient(120deg,#0bb0aa 0%,#5fb197 40%,#9db382 68%,#e3b26b 100%);padding:20px 28px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td><img src="https://crafricaegypt.org/img/email-logo.png" width="146" height="36" alt="Rotaract District 2451 and Rotaract Africa" style="display:block;border:0"></td>
-<td align="right"><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#13302b;background:#ffffff;background:rgba(255,255,255,.6);border-radius:999px;padding:6px 12px">AfriConnect</span></td>
-</tr></table></td></tr>
-
-<tr><td style="padding:32px 28px 8px">
-<p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0b7a78">Status update</p>
-<h1 style="margin:0 0 12px;font-size:30px;line-height:1.15;font-weight:800;color:#13302b">${e(d.headline)} <span style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;color:#a8772f">${e(d.headlineEm)}</span></h1>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#4b5d58">Hi <b style="color:#13302b">${e(d.team)}</b>, we've moved your team to the next step.</p>
-<p style="margin:0;font-size:13px;line-height:1.6;color:#5d716b;background:#f4f8f6;border-radius:12px;padding:10px 14px">${d.clubs.map(e).join(" · ")}</p>
-</td></tr>
-
-<tr><td style="padding:18px 28px 6px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8f6;border-radius:16px"><tr>
-${tracker(d.step)}</tr></table>
-</td></tr>
-
-<tr><td style="padding:16px 28px 6px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#13302b;border-radius:16px"><tr><td style="padding:20px 22px">
-<p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e3b26b">A note from the team</p>
-<p style="margin:0 0 10px;font-size:15px;line-height:1.65;color:#ffffff">${e(d.note)}</p>
-<p style="margin:0;font-size:13px;color:#c4d9d2">${e(d.signedBy)}, CR Africa Egypt</p>
-</td></tr></table>
-</td></tr>
-
-<tr><td style="padding:20px 28px 28px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td valign="middle"><a href="https://crafricaegypt.org/africonnect" style="display:inline-block;background:#13302b;color:#ffffff;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:14px 24px">Open your club dashboard &rarr;</a></td>
-<td valign="middle" align="right" style="font-size:11px;color:#5d716b;line-height:1.5"><span style="font-weight:700;letter-spacing:1.5px;text-transform:uppercase">Next due</span><br><b style="font-size:14px;color:#13302b">${e(d.nextDue)}</b></td>
-</tr></table>
-</td></tr>
-
-<tr><td style="border-top:1px solid #e3ebe8;padding:18px 28px 22px;font-size:12px;line-height:1.65;color:#5d716b">
-Sent to every email your clubs gave us: representatives, presidents and club emails. Just reply to reach the CR Africa Egypt team.<br>
-<a href="https://crafricaegypt.org" style="color:#0b7a78;font-weight:600;text-decoration:none">crafricaegypt.org</a> · <a href="https://www.instagram.com/cregypt_africamdio/" style="color:#0b7a78;font-weight:600;text-decoration:none">@cregypt_africamdio</a>
-</td></tr>
-
-</table>
-${d.test ? `<p style="margin:14px 0 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;color:#7d918b">Test email sent from the admin page with sample data.</p>` : ""}
-</td></tr></table>
-</body></html>
-`;
-  const text = `Hi ${d.team}, your team is now at "${STEPS[d.step - 1]}".\n\nClubs: ${d.clubs.join(", ")}\n\nNote from the team: ${d.note}\n${d.signedBy}, CR Africa Egypt\n\nNext due: ${d.nextDue}\nOpen your club dashboard: https://crafricaegypt.org/africonnect`;
+<div style="display:none;max-height:0;overflow:hidden">${e(d.team)} is now at “${STEPS[d.step-1]}”. ${e(d.note)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#eef2f0"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
+ <tr><td bgcolor="#13302b" style="background:#13302b;border-radius:18px 18px 0 0;padding:26px 32px 0">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+   <td><img src="${SITE}/img/email-logo.png" width="150" alt="Rotaract District 2451" style="display:block;width:150px;height:auto;border:0"></td>
+   <td align="right" style="font:700 10px/1 ${FONT};letter-spacing:.22em;color:#e3b26b">AFRICONNECT</td></tr></table>
+  <div style="font:600 11px/1 ${FONT};letter-spacing:.2em;color:#01afae;padding-top:40px">STATUS UPDATE · STEP ${d.step} OF 6</div>
+  <div style="font:700 34px/1.12 ${FONT};color:#ffffff;padding-top:12px">${e(d.headline)}<br><span style="font:italic 400 40px/1.1 ${SERIF};color:#e3b26b">${e(d.headlineEm)}.</span></div>
+  <div style="font:400 15px/1.6 ${FONT};color:#b9cbc6;padding-top:14px">Hi <b style="color:#fff">${e(d.team)}</b>, we've moved your team forward.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:30px"><tr>${seg}</tr></table>
+  <div style="height:28px;line-height:28px;font-size:0">&nbsp;</div>
+ </td></tr>
+ <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:30px 32px 8px">
+  <div style="font:700 10px/1 ${FONT};letter-spacing:.2em;color:#01afae">A NOTE FROM THE TEAM</div>
+  <div style="font:400 17px/1.65 ${FONT};color:#1d2f2b;padding-top:12px">${e(d.note)}</div>
+  <div style="font:600 13px/1 ${FONT};color:#6a7d78;padding-top:14px">— ${e(d.signedBy)}, CR Africa Egypt</div>
+ </td></tr>
+ <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:22px 32px 6px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf4e7" style="background:#fbf4e7;border-radius:14px"><tr>
+   <td style="padding:18px 20px"><div style="font:700 10px/1 ${FONT};letter-spacing:.2em;color:#a87a33">NEXT DUE</div><div style="font:700 18px/1.3 ${FONT};color:#13302b;padding-top:8px">${e(d.nextDue)}</div></td>
+   <td align="right" style="padding:18px 20px;font:700 26px/1 ${FONT};color:#a87a33;white-space:nowrap">${e(d.nextDate)}</td></tr></table>
+ </td></tr>
+ <tr><td bgcolor="#ffffff" align="center" style="background:#ffffff;padding:24px 32px 8px">
+  <a href="${e(d.ctaUrl || SITE + "/africonnect")}" style="display:block;background:#01afae;color:#ffffff;text-decoration:none;font:700 16px/1 ${FONT};padding:18px 24px;border-radius:12px">${e(d.ctaLabel || "Open AfriConnect")} &rarr;</a>
+ </td></tr>
+ <tr><td bgcolor="#ffffff" style="background:#ffffff;padding:26px 32px 30px;border-radius:0 0 18px 18px">
+  <div style="font:700 10px/1 ${FONT};letter-spacing:.2em;color:#6a7d78;padding-bottom:4px">YOUR TEAM</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${clubs}</table>
+ </td></tr>
+ <tr><td align="center" style="padding:22px 24px 0;font:400 12px/1.7 ${FONT};color:#6a7d78">Sent to every email your clubs gave us. Questions? Just reply, or email <a href="mailto:${REPLY_TO}" style="color:#13302b;font-weight:700;text-decoration:underline">${REPLY_TO}</a>.<br><a href="${SITE}" style="color:#13302b;font-weight:700;text-decoration:none">crafricaegypt.org</a> · <a href="https://www.instagram.com/cregypt_africamdio/" style="color:#13302b;font-weight:700;text-decoration:none">@cregypt_africamdio</a>${d.test ? `<br><span style="color:#9aaba6">Test email with sample data.</span>` : ""}</td></tr>
+</table></td></tr></table></body></html>`;
+})();
+  const text = [
+    `Hi ${d.team},`, "", `${d.headline} ${d.headlineEm}. Your team is now at step ${d.step} of 6: ${STEPS[d.step - 1]}.`, "",
+    `A note from the team: ${d.note}`, `- ${d.signedBy}, CR Africa Egypt`, "",
+    `Next due: ${d.nextDue}, ${d.nextDate}`, `Your team: ${d.clubs.map(([c, k]) => `${c} (${k})`).join(", ")}`, "",
+    `${d.ctaLabel || "Open AfriConnect"}: ${d.ctaUrl || SITE + "/africonnect"}`, `Questions? Reply to this email or write to ${REPLY_TO}.`,
+  ].join("\n");
   return { html, text };
 }
 
 export const SAMPLE = {
   team: "Team Nile Lions", step: 3, headline: "Your challenge has", headlineEm: "started",
-  clubs: ["RC Cairo Zamalek (Egypt)", "RC Nairobi Central (Kenya)", "RC Kigali City (Rwanda)"],
+  clubs: [["RC Cairo Zamalek", "Egypt"], ["RC Nairobi Central", "Kenya"], ["RC Kigali City", "Rwanda"]],
   note: "Your baseline is approved. Your 3–4 weeks start today. Please send a short progress update each week through your dashboard.",
-  signedBy: "Youssef Aziz", nextDue: "Report + proof · 31 Jan", test: true,
+  signedBy: "Youssef Aziz", nextDue: "Report + proof", nextDate: "31 Jan", test: true,
 };
 
 export async function sendEmail(env, { to, subject, html, text, replyTo }) {
+  replyTo = replyTo || REPLY_TO;
   const from = `CR Africa Egypt <${env.MAIL_FROM || "africonnect@crafricaegypt.org"}>`;
   if (env.RESEND_API_KEY) {
     const res = await fetch("https://api.resend.com/emails", {
