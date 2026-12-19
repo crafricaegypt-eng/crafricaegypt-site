@@ -32,6 +32,9 @@ export async function ensureRegSchema(db) {
   const { results } = await db.prepare("PRAGMA table_info(africonnect)").all();
   const have = new Set(results.map((c) => c.name));
   for (const [k] of FIELDS) if (!have.has(k)) await db.prepare(`ALTER TABLE africonnect ADD COLUMN ${k} TEXT NOT NULL DEFAULT ''`).run();
+  // Club portal: which team the club is in, and test clubs (kept out of the sheet, CSV and announcements).
+  if (!have.has("team_id")) await db.prepare("ALTER TABLE africonnect ADD COLUMN team_id INTEGER").run();
+  if (!have.has("is_test")) await db.prepare("ALTER TABLE africonnect ADD COLUMN is_test INTEGER NOT NULL DEFAULT 0").run();
 }
 
 // Google Sheet sync. The sheet's Apps Script web app receives rows and adds or updates them by ID.

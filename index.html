@@ -870,7 +870,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(o=>{o.setAttribute('
   const CLOSE=Date.parse("2026-12-17T23:00:00Z");
   function close(){
     document.querySelectorAll("[data-ac-status]").forEach(e=>e.textContent="Registration closed");
-    document.querySelectorAll("[data-ac-reg]").forEach(a=>{a.setAttribute("href","/africonnect");const t=a.querySelector(".text");if(t)t.textContent="Registration closed";a.classList.add("ac-closed");});
+    document.querySelectorAll("[data-ac-reg]").forEach(a=>{a.setAttribute("href","/africonnect/portal");const t=a.querySelector(".text");if(t)t.textContent="Club sign-in";});
     const f=document.getElementById("ac-form"),c=document.getElementById("ac-closed"),done=document.getElementById("ac-done");
     if(f&&c&&(!done||done.hidden)){f.hidden=true;c.hidden=false;}
     document.querySelectorAll("[data-ac-deadline]").forEach(e=>e.hidden=true);

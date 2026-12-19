@@ -6,7 +6,7 @@ export async function onRequestPost({ request, env }) {
   const { error } = await requireAdmin(request, env);
   if (error) return error;
   await ensureRegSchema(env.DB);
-  const { results } = await env.DB.prepare("SELECT * FROM africonnect ORDER BY id").all();
+  const { results } = await env.DB.prepare("SELECT * FROM africonnect WHERE is_test = 0 ORDER BY id").all();
   const r = await sendToSheet(env, { action: "replace", rows: results.map(sheetRow) });
   return r.ok ? json({ ok: true, count: results.length }) : json({ error: r.error }, 502);
 }

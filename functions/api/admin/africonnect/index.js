@@ -6,8 +6,9 @@ export async function onRequestGet({ request, env }) {
   const { error } = await requireAdmin(request, env);
   if (error) return error;
   await ensureRegSchema(env.DB);
-  const { results } = await env.DB.prepare("SELECT * FROM africonnect ORDER BY id DESC").all();
+  let { results } = await env.DB.prepare("SELECT * FROM africonnect ORDER BY id DESC").all();
   if (new URL(request.url).searchParams.get("format") !== "csv") return json({ registrations: results });
+  results = results.filter((r) => !r.is_test);
   const cols = [...FIELDS.map((f) => f[0]), "created_at"];
   const cell = (v) => {
     let s = String(v ?? "");

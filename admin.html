@@ -116,6 +116,51 @@ input[type=text],textarea{font-size:16px} /* stops iPhone zooming in on focus */
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .count{font-size:.8rem;color:var(--mute);font-weight:500}
 @media (max-width:560px){.reg dl{grid-template-columns:1fr;gap:2px}.reg dd{margin-bottom:8px}}
+
+/* club portal tools */
+.pt-sub{display:grid;gap:12px;padding-top:6px;border-top:1px solid var(--line)}
+.pt-sub h3{font-size:1rem;font-weight:600;margin:0}
+.hint{color:var(--mute);font-size:.86rem}
+.ann{display:grid;gap:10px;background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ann b{color:#fff}
+input[type=email],input.in,select.in{font:inherit;color:#fff;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-width:0}
+select.in option{background:var(--ink-2)}
+.pick-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pick-col{display:grid;gap:8px;align-content:start}
+.pick-col h4{margin:0;font-size:.8rem;font-weight:600;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.pk{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:400}
+.pk:has(input:checked){border-color:var(--teal);background:rgba(1,175,174,.08)}
+.pk input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--teal);grid-row:1/3}
+.pk b{font-weight:600;font-size:.92rem}
+.pk span{font-size:.78rem;color:var(--mute)}
+.bar{position:sticky;bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--ink-3);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.chk{display:flex;gap:8px;align-items:center;font-size:.86rem;font-weight:400;color:var(--mist)}
+.chk input{accent-color:var(--teal);width:17px;height:17px}
+.teams{display:grid;gap:12px}
+.team{border:1px solid var(--line);border-radius:14px;background:var(--ink);padding:14px 16px;display:grid;gap:12px}
+.team-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.team-h b{font-size:1.05rem}
+.st{font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(227,178,107,.16);color:var(--gold)}
+.st.t{background:rgba(1,175,174,.16);color:#9ff0ec}
+.members{display:flex;flex-wrap:wrap;gap:6px}
+.members span{display:inline-flex;gap:6px;align-items:center;font-size:.82rem;background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
+.members button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:1rem;line-height:1;padding:0 4px}
+.members button:hover{color:var(--danger)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tgrid label{font-size:.8rem}
+.tgrid .full{grid-column:1/-1}
+.team textarea{min-height:80px}
+.files{display:grid;gap:8px}
+.fl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fl a{color:#fff;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.fl a:hover{color:var(--teal)}
+.fl .meta{font-size:.78rem;color:var(--mute)}
+.fl .row{grid-column:1/-1}
+.fl .btn{padding:7px 14px;font-size:.8rem}
+.fst{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mist)}
+.fst.approved{background:rgba(1,175,174,.16);color:#9ff0ec}.fst.changes{background:rgba(227,178,107,.16);color:var(--gold)}
+.testtag{font-size:.7rem;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.pick-cols,.tgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -166,6 +211,25 @@ input[type=text],textarea{font-size:16px} /* stops iPhone zooming in on focus */
       <div class="msg" id="mail-msg" hidden></div>
     </section>
 
+    <section class="card" id="pt-card">
+      <div class="head-row"><h2>AfriConnect club portal</h2><a class="btn ghost" href="/africonnect/portal" target="_blank" rel="noopener">Open the portal</a></div>
+      <div class="msg" id="pt-msg" hidden></div>
+      <div class="ann" id="ann"></div>
+      <div class="pt-sub">
+        <h3>Build teams</h3>
+        <p class="hint">Tick two or more clubs without a team. A team needs at least one District 2451 club and one club from another African country. The clubs pick their team name on their dashboards.</p>
+        <div class="pick-cols" id="pick"></div>
+        <div class="bar"><span class="hint" id="pick-sum">No clubs picked.</span><span class="row"><label class="chk"><input type="checkbox" id="pick-notify" checked> Email everyone in the new team</label><button class="btn" type="button" id="pick-go" disabled>Create team</button></span></div>
+      </div>
+      <div class="pt-sub">
+        <h3>Teams <span class="count" id="team-count"></span></h3>
+        <div class="teams" id="teams"><p class="empty">Loading…</p></div>
+      </div>
+      <div class="pt-sub">
+        <h3>Files from clubs <span class="count" id="file-count"></span></h3>
+        <div class="files" id="ptfiles"><p class="empty">Loading…</p></div>
+      </div>
+    </section>
     <section class="card" id="ac-card">
       <div class="head-row"><h2>AfriConnect registrations <span class="count" id="ac-count"></span></h2>
         <div class="row"><a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1eqX0qmjeV8vSYyicjavBB6CnqkBuC1xyC1dbsfCCWOA/edit" target="_blank" rel="noopener">Open Google Sheet</a><button class="btn ghost" type="button" id="ac-sync">Re-sync sheet</button><a class="btn ghost" href="/api/admin/africonnect?format=csv">Download CSV</a></div></div>
@@ -204,7 +268,7 @@ async function boot() {
   try {
     const me = await api("/api/admin/me");
     $("#who").innerHTML = `Signed in as <b>${esc(me.name)}</b>`;
-    show("app-view"); loadPosts(); loadRegs();
+    show("app-view"); loadPosts(); loadRegs(); loadPortal();
   } catch (e) { fail(e); }
 }
 
@@ -310,12 +374,12 @@ let regs = [];
 const L = {club:"Club",country:"Country",district:"District",city:"City",members:"Active members",instagram:"Instagram",club_email:"Club email",rep_name:"Representative",rep_role:"Role",rep_email:"Rep email",rep_phone:"WhatsApp",pres_name:"President",pres_email:"President email",focus:"Focus area",challenge:"Challenge",baseline:"Baseline",partner_club:"Partner club",partner_country:"Partner country"};
 async function loadRegs() {
   try { regs = (await api("/api/admin/africonnect")).registrations; } catch (e) { $("#regs").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
-  $("#ac-count").textContent = regs.length ? `· ${regs.length}` : "";
+  const realN = regs.filter((r) => !r.is_test).length; $("#ac-count").textContent = realN ? `· ${realN}` : "";
   if (!regs.length) { $("#regs").innerHTML = `<p class="empty">No registrations yet. They'll appear here as clubs sign up.</p>`; return; }
   $("#regs").innerHTML = regs.map((r) => `
     <details class="reg" data-id="${r.id}">
       <summary><b>${esc(r.club)}</b><span class="tag ${r.track === "smarter" ? "s" : ""}">${r.track === "smarter" ? "Smarter Clubs" : "Stronger Clubs"}</span>
-        <span class="meta">${esc(r.country)} · D${esc(r.district)} · ${fmtDate(r.created_at)}${r.partner === "have" ? " · has a partner" : " · needs pairing"}</span></summary>
+        <span class="meta">${esc(r.country)} · D${esc(r.district)} · ${fmtDate(r.created_at)}${r.is_test ? " · test club" : r.team_id ? " · in a team" : r.partner === "have" ? " · has a partner" : " · needs pairing"}</span></summary>
       <dl>${Object.entries(L).filter(([k]) => r[k]).map(([k, l]) => `<dt>${l}</dt><dd>${/email$/.test(k) ? `<a href="mailto:${esc(r[k])}">${esc(r[k])}</a>` : k === "instagram" ? `<a href="https://instagram.com/${esc(r[k])}" target="_blank" rel="noopener">@${esc(r[k])}</a>` : esc(r[k])}</dd>`).join("")}</dl>
       <div class="row actions"><button class="btn danger" data-act="ask">Delete</button></div>
     </details>`).join("");
@@ -332,7 +396,7 @@ $("#regs").addEventListener("click", async (e) => {
   const actions = el.querySelector(".actions");
   if (act === "ask") actions.innerHTML = `<span class="confirm">Delete ${esc(r.club)}'s registration? This can't be undone.</span><button class="btn danger" data-act="del">Delete</button><button class="btn ghost" data-act="keep">Keep it</button>`;
   else if (act === "keep") actions.innerHTML = `<button class="btn danger" data-act="ask">Delete</button>`;
-  else if (act === "del") { e.target.disabled = true; try { await api(`/api/admin/africonnect/${id}`, { method: "DELETE" }); loadRegs(); } catch (err) { actions.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); } }
+  else if (act === "del") { e.target.disabled = true; try { await api(`/api/admin/africonnect/${id}`, { method: "DELETE" }); loadRegs(); loadPortal(); } catch (err) { actions.insertAdjacentHTML("beforeend", `<span class="confirm">${esc(err.message)}</span>`); } }
 });
 
 $("#mail-form").addEventListener("submit", async (e) => {
@@ -340,6 +404,123 @@ $("#mail-form").addEventListener("submit", async (e) => {
   try { await api("/api/admin/test-email", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ to: $("#mail-to").value.trim() }) }); msg($("#mail-msg"), `Sent to ${$("#mail-to").value.trim()}. Check the inbox (and spam).`, "ok"); }
   catch (err) { msg($("#mail-msg"), err.message, "err"); }
   b.disabled = false; b.textContent = "Send test email";
+});
+
+/* ---------- AfriConnect club portal ---------- */
+let P = null;
+const D2451 = (c) => String(c.district).replace(/\D/g, "") === "2451";
+const club = (id) => P.clubs.find((c) => c.id === id);
+const TR = { stronger: "Stronger", smarter: "Smarter" };
+async function loadPortal() {
+  try { P = await api("/api/admin/portal"); } catch (e) { msg($("#pt-msg"), e.message, "err"); return; }
+  renderAnn(); renderPick(); renderTeams(); renderFiles();
+}
+function renderAnn() {
+  const a = P.announce, n = P.clubs.filter((c) => !c.is_test);
+  const emails = new Set(n.flatMap((c) => c.contacts.map((e) => e + "|" + c.id))).size;
+  $("#ann").innerHTML = a
+    ? `<div><b>Portal announcement sent</b> on ${fmtDate(a.at)} by ${esc(a.by)}: ${a.emails} emails to ${a.clubs} clubs.</div>`
+    : `<div><b>Tell the clubs the portal is open.</b> One email to every registered club (representative, president and club email): ${emails} emails to ${n.length} clubs. Test clubs are left out. This can only be sent once.</div>
+       <div class="row"><input type="email" id="ann-to" value="youssef.aziz@aol.com" aria-label="Preview address" style="flex:1 1 220px"><button class="btn ghost" type="button" id="ann-preview">Send me a preview</button><button class="btn" type="button" id="ann-send">Announce to all clubs</button></div>
+       <div class="confirm" id="ann-confirm" hidden>Send ${emails} emails to ${n.length} clubs now? <button class="btn danger" type="button" id="ann-yes">Yes, send</button><button class="btn ghost" type="button" id="ann-no">Cancel</button></div>`;
+  if (a) return;
+  $("#ann-preview").onclick = async (e) => { e.target.disabled = true; try { await api("/api/admin/portal/announce", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ preview: $("#ann-to").value.trim() }) }); msg($("#pt-msg"), `Preview sent to ${$("#ann-to").value.trim()}.`, "ok"); } catch (err) { msg($("#pt-msg"), err.message, "err"); } e.target.disabled = false; };
+  $("#ann-send").onclick = () => { $("#ann-confirm").hidden = false; };
+  $("#ann-no").onclick = () => { $("#ann-confirm").hidden = true; };
+  $("#ann-yes").onclick = async (e) => { e.target.disabled = true; try { const d = await api("/api/admin/portal/announce", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({}) }); msg($("#pt-msg"), `Announcement sent: ${d.announce.emails} emails to ${d.announce.clubs} clubs.`, "ok"); } catch (err) { msg($("#pt-msg"), err.message, "err"); } loadPortal(); };
+}
+function renderPick() {
+  const free = P.clubs.filter((c) => !c.team_id);
+  const col = (title, list) => `<div class="pick-col"><h4>${title} · ${list.length}</h4>${list.length ? list.map((c) => `<label class="pk"><input type="checkbox" value="${c.id}"><b>${esc(c.club)}</b><span>${esc(c.country)} · D${esc(c.district)} · ${TR[c.track] || ""} · ${esc(c.focus)}${c.partner === "have" && c.partner_club ? ` · wants ${esc(c.partner_club)}` : ""}</span></label>`).join("") : `<p class="hint">None left.</p>`}</div>`;
+  const real = free.filter((c) => !c.is_test), test = free.filter((c) => c.is_test);
+  $("#pick").innerHTML = col("Egypt · District 2451", real.filter(D2451)) + col("Rest of Africa", real.filter((c) => !D2451(c))) + (test.length ? `<div style="grid-column:1/-1">${col("Test clubs (only your emails)", test)}</div>` : "");
+  updatePick();
+}
+function pickedClubs() { return [...document.querySelectorAll("#pick input:checked")].map((i) => club(Number(i.value))); }
+function updatePick() {
+  const p = pickedClubs(), em = new Set(p.flatMap((c) => c.contacts)).size;
+  $("#pick-sum").textContent = p.length ? `${p.length} clubs · ${em} emails: ${p.map((c) => c.club).join(", ")}` : "No clubs picked.";
+  $("#pick-go").disabled = p.length < 2;
+}
+$("#pick").addEventListener("change", updatePick);
+$("#pick-go").addEventListener("click", async (e) => {
+  const p = pickedClubs();
+  if (p.some((c) => c.is_test) && p.some((c) => !c.is_test)) return msg($("#pt-msg"), "Don't mix test clubs with real clubs.", "err");
+  if (!p.every((c) => c.is_test) && (!p.some(D2451) || !p.some((c) => !D2451(c))) && !confirm("This team doesn't have both a District 2451 club and a club from another country. Create it anyway?")) return;
+  e.target.disabled = true;
+  try {
+    const d = await api("/api/admin/portal/teams", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ reg_ids: p.map((c) => c.id), notify: $("#pick-notify").checked }) });
+    msg($("#pt-msg"), "Team created." + mailNote(d.mail), d.mail && !d.mail.ok ? "err" : "ok");
+  } catch (err) { msg($("#pt-msg"), err.message, "err"); }
+  loadPortal();
+});
+const mailNote = (m) => !m ? " No email sent." : m.ok ? ` Email sent to ${m.sent} address${m.sent === 1 ? "" : "es"}.` : ` But the email failed: ${m.error}`;
+function renderTeams() {
+  $("#team-count").textContent = P.teams.length ? `· ${P.teams.length}` : "";
+  if (!P.teams.length) { $("#teams").innerHTML = `<p class="empty">No teams yet. Build the first one above.</p>`; return; }
+  const free = P.clubs.filter((c) => !c.team_id);
+  $("#teams").innerHTML = P.teams.map((t) => {
+    const cs = t.clubs.map(club).filter(Boolean), em = new Set(cs.flatMap((c) => c.contacts)).size, test = cs.length && cs.every((c) => c.is_test);
+    return `<div class="team" data-id="${t.id}">
+      <div class="team-h"><b>${t.name ? "Team " + esc(t.name) : "No team name yet"} ${test ? '<span class="testtag">· test</span>' : ""}</b><span class="st ${t.step >= 3 ? "t" : ""}">${esc(P.steps[t.step - 1])}</span></div>
+      <div class="members">${cs.map((c) => `<span>${esc(c.club)} · ${esc(c.country)}<button type="button" data-rm="${c.id}" title="Remove from team" aria-label="Remove ${esc(c.club)}">×</button></span>`).join("")}</div>
+      <div class="tgrid">
+        <label>Status<select class="in" data-f="step">${P.steps.map((s, i) => i ? `<option value="${i + 1}" ${t.step === i + 1 ? "selected" : ""}>${i + 1}. ${esc(s)}</option>` : "").join("")}</select></label>
+        <label>Next due<input class="in" data-f="next_due" value="${esc(t.next_due)}" placeholder="e.g. Report + proof"></label>
+        <label>Due date<input class="in" data-f="next_date" value="${esc(t.next_date)}" placeholder="e.g. 31 Jan"></label>
+        <label class="full">Note to the team <small>Shown on their dashboards and in the email.</small><textarea data-f="note" maxlength="1500" placeholder="e.g. Your baseline is approved. Your 3–4 weeks start today.">${esc(t.note)}</textarea></label>
+        <label>Team name <small>(clubs usually pick it)</small><input class="in" data-f="name" value="${esc(t.name)}" maxlength="40"></label>
+        <label>Add a club<select class="in" data-f="add"><option value="">—</option>${free.filter((c) => !!c.is_test === !!test).map((c) => `<option value="${c.id}">${esc(c.club)} · ${esc(c.country)}</option>`).join("")}</select></label>
+      </div>
+      <div class="row"><label class="chk"><input type="checkbox" data-f="notify" checked> Email everyone on this team (${em} emails)</label></div>
+      <div class="row"><button class="btn" type="button" data-act="save">Save and notify</button><button class="btn danger" type="button" data-act="ask">Break up team</button>
+        <span class="hint">${t.updated_at ? "Last change " + fmtDate(t.updated_at) + (t.updated_by ? " by " + esc(t.updated_by) : "") : ""}</span></div>
+      <div class="confirm" hidden>Break up this team? Its clubs go back to "no team yet" and its updates are removed. <button class="btn danger" type="button" data-act="del">Yes, break up</button><button class="btn ghost" type="button" data-act="no">Cancel</button></div>
+    </div>`;
+  }).join("");
+}
+$("#teams").addEventListener("change", (e) => { if (e.target.dataset.f === "notify") { const b = e.target.closest(".team").querySelector('[data-act="save"]'); b.textContent = e.target.checked ? "Save and notify" : "Save without email"; } });
+$("#teams").addEventListener("click", async (e) => {
+  const box = e.target.closest(".team"); if (!box) return;
+  const id = box.dataset.id, act = e.target.dataset.act, rm = e.target.dataset.rm;
+  const f = (k) => box.querySelector(`[data-f="${k}"]`);
+  if (act === "ask") { box.querySelector(".confirm").hidden = false; return; }
+  if (act === "no") { box.querySelector(".confirm").hidden = true; return; }
+  try {
+    if (rm) { if (!confirm(`Remove ${club(Number(rm)).club} from this team? No email is sent.`)) return; await api(`/api/admin/portal/teams/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ remove: [Number(rm)] }) }); msg($("#pt-msg"), "Club removed from the team.", "ok"); }
+    else if (act === "del") { await api(`/api/admin/portal/teams/${id}`, { method: "DELETE" }); msg($("#pt-msg"), "Team broken up.", "ok"); }
+    else if (act === "save") {
+      e.target.disabled = true;
+      const d = await api(`/api/admin/portal/teams/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({
+        step: Number(f("step").value), next_due: f("next_due").value.trim(), next_date: f("next_date").value.trim(), note: f("note").value.trim(), name: f("name").value.trim(),
+        add: f("add").value ? [Number(f("add").value)] : [], notify: f("notify").checked }) });
+      msg($("#pt-msg"), "Team saved." + mailNote(d.mail), d.mail && !d.mail.ok ? "err" : "ok");
+    } else return;
+  } catch (err) { msg($("#pt-msg"), err.message, "err"); }
+  loadPortal();
+});
+function renderFiles() {
+  const fs = P.files, kinds = P.kinds, fresh = fs.filter((x) => x.status === "received").length;
+  $("#file-count").textContent = fs.length ? `· ${fs.length}${fresh ? ` (${fresh} to review)` : ""}` : "";
+  if (!fs.length) { $("#ptfiles").innerHTML = `<p class="empty">No files yet. Files the clubs upload will appear here.</p>`; return; }
+  $("#ptfiles").innerHTML = fs.map((x) => { const c = club(x.reg_id) || { club: "Deleted club" }; return `<div class="fl" data-id="${x.id}">
+    <div><a href="/api/admin/portal/files/${x.id}" target="_blank" rel="noopener">${esc(x.name)}</a><div class="meta">${esc(c.club)} · ${esc(kinds[x.kind] || x.kind)} · ${x.size > 1048576 ? (x.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(x.size / 1024)) + " KB"} · ${fmtDate(x.created_at)}${x.reviewed_by ? ` · reviewed by ${esc(x.reviewed_by)}` : ""}</div>${x.admin_note ? `<div class="meta" style="color:var(--gold)">${esc(x.admin_note)}</div>` : ""}</div>
+    <span class="fst ${x.status}">${x.status === "approved" ? "Approved" : x.status === "changes" ? "Changes asked" : "New"}</span>
+    <div class="row"><button class="btn ghost" data-st="approved">Approve</button><button class="btn ghost" data-st="changes">Ask for changes</button><label class="chk"><input type="checkbox" data-notify checked> Email the club</label><button class="btn danger" data-del>Delete</button></div></div>`; }).join("");
+}
+$("#ptfiles").addEventListener("click", async (e) => {
+  const box = e.target.closest(".fl"); if (!box || !(e.target.dataset.st || e.target.hasAttribute("data-del"))) return;
+  const id = box.dataset.id;
+  try {
+    if (e.target.hasAttribute("data-del")) { if (!confirm("Delete this file for good? The club won't see it anymore.")) return; await api(`/api/admin/portal/files/${id}`, { method: "DELETE" }); msg($("#pt-msg"), "File deleted.", "ok"); }
+    else {
+      const st = e.target.dataset.st; let note = "";
+      if (st === "changes") { note = prompt("What should the club change? (They'll see this.)", ""); if (note === null) return; }
+      const d = await api(`/api/admin/portal/files/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: st, note, notify: box.querySelector("[data-notify]").checked }) });
+      msg($("#pt-msg"), (st === "approved" ? "File approved." : "Changes asked.") + mailNote(d.mail), d.mail && !d.mail.ok ? "err" : "ok");
+    }
+  } catch (err) { msg($("#pt-msg"), err.message, "err"); }
+  loadPortal();
 });
 
 boot();
